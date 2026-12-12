@@ -25,4 +25,4 @@ Le pedí el CRM completo para una vinoteca con tres fuentes (web, caja y catas),
 
 ## Una cosa que ahora entiendo y antes no
 
-*(Escríbela tú, con tus palabras. Por ejemplo: por qué el email no puede ser la clave de un cliente aunque sea único en la web.)*
+Lo que más me ha sorprendido es que la tienda creía tener 1.363 clientes y en realidad son solo 335 personas, que solo puede escribir legalmente a 183 de ellas, y que hay 276 registros (casi todos compras en tienda) de los que no sabe quién los hizo. Ahora entiendo que sin juntar los datos un negocio no conoce de verdad a sus clientes.
