@@ -1,0 +1,542 @@
+ticket_id,sold_at,customer_email,product,wine_style,amount_eur
+T-50430,10/06/2024,,Godello x3,blanco,51.00
+T-50425,18/09/2024,,Txakoli x3,blanco,36.00
+T-50511,28/03/2025,,Cava brut nature x1,espumoso,11.00
+T-50463,31/05/2025,LUCIA.MUNOZ2@MAIL.EXAMPLE.NET,Corpinnat reserva x2,espumoso,48.00
+T-50136,23/07/2024,,Amontillado x3,generoso,63.00
+T-50321,08/07/2025,alba.marin@correo.example.com,Rosado de Navarra x3,rosado,27.00
+T-50271,25/10/2025,noelia.nunez@mail.example.net,Cava brut nature x3,espumoso,33.00
+T-50019,29/07/2026,  tomas.guerrero@example.org ,Fino de Jerez x2,generoso,20.00
+T-50097,02/10/2026,Jose.alvarez@example.org,Pedro Ximénez x3,generoso,54.00
+T-50418,28/01/2025,victor.munoz@correo.example.com,Rosado de Navarra x1,rosado,9.00
+T-50474,20/08/2024,,Verdejo Rueda x1,blanco,9.00
+T-50506,15/08/2024,,Cava brut nature x1,espumoso,11.00
+T-50215,03/06/2026,,Amontillado x1,generoso,21.00
+T-50112,14/04/2025,,Txakoli x1,blanco,12.00
+T-50349,08/10/2024,,Toro roble x2,tinto,26.00
+T-50523,25/01/2026,,Pedro Ximénez x1,generoso,18.00
+T-50378,28/09/2025,  ainhoa.romero@example.net ,Txakoli x2,blanco,24.00
+T-50396,11/01/2024,BEGONA.SANZ@CORREO.EXAMPLE.COM,Champagne brut x1,espumoso,39.00
+T-50462,18/02/2025,,Champagne brut x1,espumoso,39.00
+T-50203,06/05/2024,,Rosado Cigales x2,rosado,20.00
+T-50212,29/09/2026,  lucia.prieto@mail.example.net ,Bierzo mencía x1,tinto,15.00
+T-50376,26/01/2025,,Pedro Ximénez x2,generoso,36.00
+T-50187,15/07/2024,,Priorat joven x3,tinto,57.00
+T-50147,23/01/2024,RAQUEL.GIL@EXAMPLE.COM,Champagne brut x2,espumoso,78.00
+T-50280,01/04/2025,,Albariño x1,blanco,14.00
+T-50126,24/04/2024,INIGO.GUERRERO@CORREO.EXAMPLE.COM,Fino de Jerez x1,generoso,10.00
+T-50345,11/03/2024,,Champagne brut x3,espumoso,117.00
+T-50487,15/06/2024,,Fino de Jerez x3,generoso,30.00
+T-50102,05/04/2025,,Ribera crianza x3,tinto,48.00
+T-50153,06/09/2025,  andres.calvo@example.com ,Cava brut nature x3,espumoso,33.00
+T-50501,07/11/2025,,Pedro Ximénez x1,generoso,18.00
+T-50160,17/02/2025,,Pedro Ximénez x2,generoso,36.00
+T-50480,09/11/2025,  carmen.molina@correo.example.com ,Cava brut nature x2,espumoso,22.00
+T-50219,02/07/2025,Ana.diaz@example.org,Txakoli x1,blanco,12.00
+T-50163,14/11/2025,,Fino de Jerez x3,generoso,30.00
+T-50114,11/05/2026,  sofia.lopez@mail.example.net ,Pedro Ximénez x1,generoso,18.00
+T-50441,30/03/2024,lucia.lopez@example.com,Verdejo Rueda x1,blanco,9.00
+T-50276,08/03/2025,irene.alvarez@example.org,Rosado de Navarra x1,rosado,9.00
+T-50052,30/09/2024,lucia.torres@example.com,Amontillado x1,generoso,21.00
+T-50384,14/05/2025,,Cava brut nature x1,espumoso,11.00
+T-50524,06/06/2026,,Corpinnat reserva x1,espumoso,24.00
+T-50438,07/12/2024,tomas.sanchez@example.com,Bierzo mencía x3,tinto,45.00
+T-50411,01/06/2025,marta.munoz@example.com,Albariño x2,blanco,28.00
+T-50352,22/10/2026,,Rosado Cigales x3,rosado,30.00
+T-50455,03/03/2025,noelia.munoz@example.com,Rosado Cigales x1,rosado,10.00
+T-50464,16/08/2025,LUCIA.MUNOZ2@MAIL.EXAMPLE.NET,Corpinnat reserva x1,espumoso,24.00
+T-50289,21/05/2026,,Cava brut nature x3,espumoso,33.00
+T-50322,07/05/2024,,Champagne brut x1,espumoso,39.00
+T-50278,14/07/2026,,Rioja reserva x3,tinto,66.00
+T-50338,05/05/2025,martin.castillo@example.net,Rosado Cigales x3,rosado,30.00
+T-50225,21/07/2025,,Godello x3,blanco,51.00
+T-50502,31/10/2025,,Cava brut nature x1,espumoso,11.00
+T-50365,11/11/2026,,Rioja reserva x1,tinto,22.00
+T-50417,11/11/2024,,Ribera crianza x3,tinto,48.00
+T-50303,23/10/2025,Marta.molina@example.net,Bierzo mencía x1,tinto,15.00
+T-50154,17/04/2026,,Cava brut nature x3,espumoso,33.00
+T-50486,11/08/2025,,Pedro Ximénez x1,generoso,18.00
+T-50254,12/03/2024,,Cava brut nature x2,espumoso,22.00
+T-50387,11/03/2025,,Cava brut nature x3,espumoso,33.00
+T-50073,22/07/2024,,Cava brut nature x1,espumoso,11.00
+T-50252,08/06/2024,,Toro roble x1,tinto,13.00
+T-50492,27/05/2025,  andres.perez@example.net ,Rioja reserva x1,tinto,22.00
+T-50186,06/06/2024,ainhoa.romero@example.org,Rosado Cigales x1,rosado,10.00
+T-50299,26/07/2025,,Verdejo Rueda x1,blanco,9.00
+T-50293,18/04/2025,sofia.perez@example.org,Godello x3,blanco,51.00
+T-50177,24/09/2024,ALBA.GUERRERO@EXAMPLE.COM,Verdejo Rueda x2,blanco,18.00
+T-50359,09/07/2025,begona.serrano@example.org,Corpinnat reserva x3,espumoso,72.00
+T-50457,27/09/2024,,Verdejo Rueda x2,blanco,18.00
+T-50422,24/04/2026,,Rosado de Navarra x1,rosado,9.00
+T-50348,18/11/2025,irene.dominguez@mail.example.net,Cava brut nature x2,espumoso,22.00
+T-50200,04/03/2025,martin.moreno@example.com,Verdejo Rueda x1,blanco,9.00
+T-50016,07/10/2024,Tomas.guerrero@example.org,Pedro Ximénez x2,generoso,36.00
+T-50355,31/08/2026,,Amontillado x1,generoso,21.00
+T-50199,08/08/2024,Martin.moreno@example.com,Pedro Ximénez x1,generoso,18.00
+T-50173,17/04/2024,,Pedro Ximénez x1,generoso,18.00
+T-50023,17/09/2025,,Corpinnat reserva x1,espumoso,24.00
+T-50025,23/07/2026,irene.munoz@correo.example.com,Godello x1,blanco,17.00
+T-50146,11/12/2025,laura.molina@example.com,Rosado Cigales x1,rosado,10.00
+T-50250,06/10/2026,  ruben.gomez@example.org ,Txakoli x1,blanco,12.00
+T-50101,15/12/2024,Marta.dominguez@mail.example.net,Amontillado x2,generoso,42.00
+T-50049,17/05/2025,IRENE.RAMOS@MAIL.EXAMPLE.NET,Ribera crianza x1,tinto,16.00
+T-50048,26/05/2024,Irene.ramos@mail.example.net,Fino de Jerez x3,generoso,30.00
+T-50184,17/05/2026,  tomas.gil@example.org ,Fino de Jerez x1,generoso,10.00
+T-50221,16/04/2024,,Amontillado x1,generoso,21.00
+T-50429,21/06/2026,,Corpinnat reserva x3,espumoso,72.00
+T-50140,28/10/2024,ainhoa.serrano@example.com,Priorat joven x1,tinto,19.00
+T-50107,24/11/2026,  jorge.alvarez@example.net ,Rosado Cigales x2,rosado,20.00
+T-50231,23/04/2024,,Priorat joven x2,tinto,38.00
+T-50529,26/01/2024,,Rosado de Navarra x1,rosado,9.00
+T-50382,17/01/2025,rocio.serrano@example.com,Bierzo mencía x1,tinto,15.00
+T-50104,04/01/2026,,Fino de Jerez x2,generoso,20.00
+T-50267,14/06/2026,,Corpinnat reserva x1,espumoso,24.00
+T-50032,27/09/2025,Jorge.mendez@correo.example.com,Albariño x2,blanco,28.00
+T-50202,14/03/2024,ainhoa.molina@mail.example.net,Rosado Cigales x3,rosado,30.00
+T-50402,14/11/2025,,Rosado de Navarra x2,rosado,18.00
+T-50268,01/07/2026,diego.cortes@example.net,Cava brut nature x1,espumoso,11.00
+T-50172,01/03/2026,,Cava brut nature x1,espumoso,11.00
+T-50392,20/09/2025,Julia.castro@mail.example.net,Toro roble x3,tinto,39.00
+T-50190,20/09/2026,Julia.marin@example.org,Albariño x2,blanco,28.00
+T-50071,09/01/2024,,Rioja reserva x3,tinto,66.00
+T-50410,22/06/2024,  marta.munoz@example.com ,Rosado de Navarra x3,rosado,27.00
+T-50005,19/04/2025,,Rosado Cigales x1,rosado,10.00
+T-50211,01/09/2026,andres.medina@mail.example.net,Champagne brut x2,espumoso,78.00
+T-50373,30/01/2024,,Pedro Ximénez x3,generoso,54.00
+T-50503,04/12/2026,,Rosado de Navarra x1,rosado,9.00
+T-50174,26/10/2024,,Albariño x1,blanco,14.00
+T-50137,06/05/2025,,Txakoli x1,blanco,12.00
+T-50021,16/04/2024,,Champagne brut x2,espumoso,78.00
+T-50507,04/05/2024,,Rosado Cigales x1,rosado,10.00
+T-50083,07/01/2025,,Priorat joven x1,tinto,19.00
+T-50385,18/07/2026,nuria.ortiz@example.net,Bierzo mencía x1,tinto,15.00
+T-50012,15/10/2024,,Ribera crianza x3,tinto,48.00
+T-50249,22/03/2024,RUBEN.GOMEZ@EXAMPLE.ORG,Godello x2,blanco,34.00
+T-50395,23/06/2024,  jorge.santos@correo.example.com ,Cava brut nature x1,espumoso,11.00
+T-50437,06/11/2024,  tomas.sanchez@example.com ,Rioja reserva x3,tinto,66.00
+T-50388,15/10/2025,JULIA.SERRANO@CORREO.EXAMPLE.COM,Corpinnat reserva x1,espumoso,24.00
+T-50407,18/11/2026,Noelia.sanchez@mail.example.net,Fino de Jerez x1,generoso,10.00
+T-50481,07/02/2026,,Cava brut nature x3,espumoso,33.00
+T-50043,26/07/2024,alba.lozano@example.net,Godello x1,blanco,17.00
+T-50482,14/11/2026,Carmen.molina@correo.example.com,Rosado Cigales x3,rosado,30.00
+T-50518,04/04/2026,,Txakoli x1,blanco,12.00
+T-50415,30/08/2025,,Rosado de Navarra x3,rosado,27.00
+T-50476,13/06/2025,ADRIAN.MENDEZ@EXAMPLE.ORG,Godello x3,blanco,51.00
+T-50201,05/05/2025,Martin.moreno@example.com,Fino de Jerez x1,generoso,10.00
+T-50489,22/06/2025,,Fino de Jerez x1,generoso,10.00
+T-50314,28/04/2025,Marta.romero@example.org,Corpinnat reserva x3,espumoso,72.00
+T-50285,27/08/2024,,Rosado de Navarra x2,rosado,18.00
+T-50467,09/09/2025,lucia.munoz2@mail.example.net,Champagne brut x1,espumoso,39.00
+T-50110,28/10/2024,,Pedro Ximénez x1,generoso,18.00
+T-50295,11/06/2026,Begona.castillo@example.com,Godello x2,blanco,34.00
+T-50401,12/04/2024,,Priorat joven x1,tinto,19.00
+T-50259,26/07/2024,  julia.moreno@example.net ,Fino de Jerez x1,generoso,10.00
+T-50363,25/05/2026,Oscar.marin@example.org,Fino de Jerez x3,generoso,30.00
+T-50325,18/09/2024,  elena.iglesias@example.net ,Txakoli x3,blanco,36.00
+T-50124,20/09/2024,  alvaro.gomez@example.com ,Rosado Cigales x1,rosado,10.00
+T-50086,25/03/2024,  mario.calvo@example.org ,Ribera crianza x2,tinto,32.00
+T-50056,29/12/2025,ADRIAN.PRIETO@CORREO.EXAMPLE.COM,Txakoli x1,blanco,12.00
+T-50217,01/08/2024,Ana.diaz@example.org,Rosado de Navarra x1,rosado,9.00
+T-50400,02/11/2026,diego.castillo@example.org,Rosado de Navarra x1,rosado,9.00
+T-50336,21/07/2025,noelia.medina2@example.net,Verdejo Rueda x1,blanco,9.00
+T-50218,25/05/2025,Ana.diaz@example.org,Txakoli x1,blanco,12.00
+T-50394,29/03/2024,JORGE.SANTOS@CORREO.EXAMPLE.COM,Rosado Cigales x3,rosado,30.00
+T-50337,07/03/2024,martin.castillo@example.net,Rosado Cigales x3,rosado,30.00
+T-50085,15/05/2025,Carmen.santos@example.com,Rosado de Navarra x1,rosado,9.00
+T-50183,14/04/2026,,Rosado de Navarra x2,rosado,18.00
+T-50281,30/08/2025,rocio.munoz@example.net,Txakoli x1,blanco,12.00
+T-50286,15/02/2025,,Fino de Jerez x1,generoso,10.00
+T-50360,04/04/2024,  oscar.marin@example.org ,Fino de Jerez x3,generoso,30.00
+T-50530,20/08/2026,,Rosado Cigales x1,rosado,10.00
+T-50256,17/12/2025,ELENA.MEDINA@EXAMPLE.NET,Amontillado x1,generoso,21.00
+T-50130,19/03/2024,javier.gomez@example.org,Rosado de Navarra x1,rosado,9.00
+T-50216,17/09/2024,CLAUDIA.SANZ@MAIL.EXAMPLE.NET,Albariño x2,blanco,28.00
+T-50115,15/06/2026,SOFIA.LOPEZ@MAIL.EXAMPLE.NET,Toro roble x3,tinto,39.00
+T-50350,01/05/2025,daniel.blanco@correo.example.com,Ribera crianza x3,tinto,48.00
+T-50464,16/08/2025,LUCIA.MUNOZ2@MAIL.EXAMPLE.NET,Corpinnat reserva x1,espumoso,24.00
+T-50234,09/01/2025,Daniel.santos@example.com,Cava brut nature x1,espumoso,11.00
+T-50093,20/02/2025,  hugo.lozano@example.net ,Pedro Ximénez x3,generoso,54.00
+T-50533,08/10/2026,,Amontillado x1,generoso,21.00
+T-50223,23/03/2024,  javier.gomez@example.com ,Rioja reserva x3,tinto,66.00
+T-50458,28/11/2024,,Albariño x1,blanco,14.00
+T-50088,25/08/2024,,Bierzo mencía x1,tinto,15.00
+T-50069,27/05/2026,,Bierzo mencía x1,tinto,15.00
+T-50121,18/06/2026,diego.sanchez@example.com,Ribera crianza x1,tinto,16.00
+T-50064,09/05/2024,,Ribera crianza x1,tinto,16.00
+T-50118,13/11/2024,,Cava brut nature x1,espumoso,11.00
+T-50324,06/09/2024,ELENA.IGLESIAS@EXAMPLE.NET,Albariño x2,blanco,28.00
+T-50292,07/04/2024,SOFIA.PEREZ@EXAMPLE.ORG,Rosado Cigales x1,rosado,10.00
+T-50391,14/04/2025,julia.castro@mail.example.net,Ribera crianza x3,tinto,48.00
+T-50241,07/06/2026,inigo.castro@example.net,Fino de Jerez x1,generoso,10.00
+T-50515,07/10/2026,,Corpinnat reserva x1,espumoso,24.00
+T-50150,20/08/2024,,Fino de Jerez x3,generoso,30.00
+T-50169,17/10/2026,  tomas.munoz@mail.example.net ,Verdejo Rueda x3,blanco,27.00
+T-50517,09/03/2024,,Champagne brut x1,espumoso,39.00
+T-50095,03/03/2026,,Priorat joven x1,tinto,19.00
+T-50435,04/10/2026,raquel.ramos@correo.example.com,Rosado de Navarra x1,rosado,9.00
+T-50233,20/12/2024,,Cava brut nature x2,espumoso,22.00
+T-50158,22/06/2024,,Pedro Ximénez x1,generoso,18.00
+T-50274,24/12/2024,,Rosado Cigales x3,rosado,30.00
+T-50044,02/08/2024,ALBA.LOZANO@EXAMPLE.NET,Rioja reserva x3,tinto,66.00
+T-50017,11/03/2025,,Amontillado x2,generoso,42.00
+T-50465,18/08/2025,lucia.munoz2@mail.example.net,Corpinnat reserva x2,espumoso,48.00
+T-50326,03/11/2024,,Albariño x1,blanco,14.00
+T-50148,29/04/2025,,Rosado de Navarra x3,rosado,27.00
+T-50116,11/08/2026,,Amontillado x2,generoso,42.00
+T-50244,27/11/2024,adrian.gil@example.org,Amontillado x1,generoso,21.00
+T-50243,07/12/2026,,Cava brut nature x2,espumoso,22.00
+T-50014,25/07/2024,,Amontillado x2,generoso,42.00
+T-50370,18/12/2024,,Txakoli x2,blanco,24.00
+T-50513,17/09/2025,,Ribera crianza x1,tinto,16.00
+T-50226,02/01/2026,,Godello x2,blanco,34.00
+T-50421,08/11/2025,,Rosado Cigales x1,rosado,10.00
+T-50308,18/01/2024,  sofia.santos@example.org ,Rosado Cigales x1,rosado,10.00
+T-50266,10/01/2025,,Champagne brut x2,espumoso,78.00
+T-50485,27/07/2025,diego.dominguez@correo.example.com,Cava brut nature x3,espumoso,33.00
+T-50214,04/05/2024,,Amontillado x1,generoso,21.00
+T-50414,04/05/2025,raquel.iglesias2@example.net,Toro roble x1,tinto,13.00
+T-50108,24/05/2024,,Ribera crianza x3,tinto,48.00
+T-50362,24/03/2026,oscar.marin@example.org,Verdejo Rueda x2,blanco,18.00
+T-50006,22/11/2024,victor.lozano@correo.example.com,Txakoli x1,blanco,12.00
+T-50534,13/06/2025,,Cava brut nature x1,espumoso,11.00
+T-50058,26/02/2025,,Amontillado x2,generoso,42.00
+T-50242,16/09/2026,,Cava brut nature x3,espumoso,33.00
+T-50327,05/06/2025,elena.iglesias@example.net,Verdejo Rueda x2,blanco,18.00
+T-50445,18/07/2024,Sergio.prieto@correo.example.com,Amontillado x1,generoso,21.00
+T-50213,01/02/2024,,Txakoli x2,blanco,24.00
+T-50237,25/07/2024,,Rosado de Navarra x1,rosado,9.00
+T-50423,27/11/2026,,Godello x3,blanco,51.00
+T-50434,16/09/2026,,Verdejo Rueda x1,blanco,9.00
+T-50331,16/07/2026,,Cava brut nature x1,espumoso,11.00
+T-50167,07/05/2024,,Txakoli x3,blanco,36.00
+T-50301,08/03/2025,,Rioja reserva x1,tinto,22.00
+T-50372,12/08/2025,,Albariño x2,blanco,28.00
+T-50454,28/11/2024,noelia.munoz@example.com,Rosado de Navarra x3,rosado,27.00
+T-50346,08/12/2024,,Corpinnat reserva x3,espumoso,72.00
+T-50302,09/05/2025,marta.molina@example.net,Rioja reserva x1,tinto,22.00
+T-50447,12/07/2024,LUCIA.CASTRO@CORREO.EXAMPLE.COM,Fino de Jerez x1,generoso,10.00
+T-50404,08/09/2026,,Amontillado x1,generoso,21.00
+T-50393,10/02/2024,JORGE.SANTOS@CORREO.EXAMPLE.COM,Priorat joven x2,tinto,38.00
+T-50035,21/03/2024,LAURA.MORENO@EXAMPLE.ORG,Rosado de Navarra x1,rosado,9.00
+T-50386,08/08/2024,,Pedro Ximénez x3,generoso,54.00
+T-50090,04/06/2026,pablo.sanchez@example.org,Priorat joven x1,tinto,19.00
+T-50067,22/05/2025,,Fino de Jerez x1,generoso,10.00
+T-50046,09/06/2024,carmen.guerrero@example.org,Fino de Jerez x3,generoso,30.00
+T-50074,10/09/2024,Victor.lozano@example.org,Priorat joven x1,tinto,19.00
+T-50260,25/09/2024,Julia.moreno@example.net,Amontillado x2,generoso,42.00
+T-50123,11/08/2024,ALVARO.GOMEZ@EXAMPLE.COM,Rosado Cigales x2,rosado,20.00
+T-50156,20/07/2026,,Cava brut nature x1,espumoso,11.00
+T-50171,24/11/2024,Nuria.mendez@mail.example.net,Rioja reserva x3,tinto,66.00
+T-50270,26/09/2025,,Fino de Jerez x1,generoso,10.00
+T-50311,11/11/2026,,Rosado de Navarra x2,rosado,18.00
+T-50403,23/11/2025,,Bierzo mencía x3,tinto,45.00
+T-50498,10/04/2026,,Amontillado x1,generoso,21.00
+T-50255,12/04/2025,,Champagne brut x2,espumoso,78.00
+T-50496,25/05/2025,,Rosado de Navarra x1,rosado,9.00
+T-50461,25/11/2024,lucia.munoz2@mail.example.net,Corpinnat reserva x3,espumoso,72.00
+T-50061,07/03/2025,raquel.navarro@correo.example.com,Txakoli x1,blanco,12.00
+T-50300,12/09/2024,,Ribera crianza x2,tinto,32.00
+T-50001,29/07/2025,jorge.ramos@example.net,Amontillado x3,generoso,63.00
+T-50305,07/08/2024,LAURA.GOMEZ@EXAMPLE.NET,Rosado de Navarra x2,rosado,18.00
+T-50027,13/10/2026,  irene.munoz@correo.example.com ,Pedro Ximénez x3,generoso,54.00
+T-50125,14/05/2025,  alvaro.gomez@example.com ,Rosado de Navarra x2,rosado,18.00
+T-50131,14/10/2024,javier.gomez@example.org,Ribera crianza x1,tinto,16.00
+T-50002,25/02/2026,,Amontillado x3,generoso,63.00
+T-50344,02/06/2026,Mario.cortes@mail.example.net,Champagne brut x3,espumoso,117.00
+T-50119,20/04/2025,diego.sanchez@example.com,Corpinnat reserva x1,espumoso,24.00
+T-50009,03/11/2025,,Corpinnat reserva x3,espumoso,72.00
+T-50257,28/10/2026,  elena.medina@example.net ,Cava brut nature x2,espumoso,22.00
+T-50449,10/11/2026,,Cava brut nature x3,espumoso,33.00
+T-50075,25/02/2025,,Verdejo Rueda x1,blanco,9.00
+T-50347,16/07/2025,,Champagne brut x1,espumoso,39.00
+T-50413,23/01/2025,raquel.iglesias2@example.net,Fino de Jerez x3,generoso,30.00
+T-50471,12/05/2024,  adrian.mendez@example.org ,Txakoli x1,blanco,12.00
+T-50451,23/02/2026,,Ribera crianza x1,tinto,16.00
+T-50516,21/08/2025,,Corpinnat reserva x1,espumoso,24.00
+T-50531,31/08/2026,,Bierzo mencía x1,tinto,15.00
+T-50029,11/06/2026,  mario.garcia@mail.example.net ,Corpinnat reserva x1,espumoso,24.00
+T-50433,10/08/2026,Raquel.ramos@correo.example.com,Verdejo Rueda x3,blanco,27.00
+T-50519,02/06/2024,,Verdejo Rueda x1,blanco,9.00
+T-50206,23/08/2024,,Godello x1,blanco,17.00
+T-50204,24/07/2025,  ainhoa.molina@mail.example.net ,Albariño x2,blanco,28.00
+T-50470,16/02/2024,,Toro roble x1,tinto,13.00
+T-50453,15/07/2024,,Rosado Cigales x1,rosado,10.00
+T-50371,19/06/2025,,Rosado Cigales x3,rosado,30.00
+T-50494,06/03/2025,,Toro roble x3,tinto,39.00
+T-50117,19/11/2026,,Fino de Jerez x2,generoso,20.00
+T-50134,16/12/2025,,Ribera crianza x3,tinto,48.00
+T-50310,10/06/2025,Sofia.santos@example.org,Rosado de Navarra x2,rosado,18.00
+T-50263,15/05/2025,,Godello x3,blanco,51.00
+T-50113,19/12/2025,SOFIA.LOPEZ@MAIL.EXAMPLE.NET,Fino de Jerez x2,generoso,20.00
+T-50532,13/03/2026,,Champagne brut x1,espumoso,39.00
+T-50096,21/09/2024,Jose.alvarez@example.org,Cava brut nature x1,espumoso,11.00
+T-50149,16/06/2025,RAQUEL.GIL@EXAMPLE.COM,Pedro Ximénez x2,generoso,36.00
+T-50380,18/12/2025,AINHOA.ROMERO@EXAMPLE.NET,Albariño x2,blanco,28.00
+T-50357,12/05/2024,Begona.serrano@example.org,Corpinnat reserva x1,espumoso,24.00
+T-50466,29/08/2025,Lucia.munoz2@mail.example.net,Corpinnat reserva x1,espumoso,24.00
+T-50341,14/08/2025,andres.serrano@example.org,Ribera crianza x1,tinto,16.00
+T-50520,15/07/2026,,Corpinnat reserva x1,espumoso,24.00
+T-50082,18/11/2025,martin.rubio@example.com,Rosado Cigales x1,rosado,10.00
+T-50444,09/10/2026,  lucia.lopez@example.com ,Godello x1,blanco,17.00
+T-50047,29/01/2024,,Pedro Ximénez x3,generoso,54.00
+T-50335,09/02/2025,,Txakoli x3,blanco,36.00
+T-50072,19/04/2024,,Albariño x1,blanco,14.00
+T-50235,02/06/2026,daniel.santos@example.com,Champagne brut x3,espumoso,117.00
+T-50110,28/10/2024,,Pedro Ximénez x1,generoso,18.00
+T-50334,05/02/2025,,Albariño x1,blanco,14.00
+T-50008,09/02/2025,,Godello x1,blanco,17.00
+T-50306,14/06/2025,,Rosado Cigales x1,rosado,10.00
+T-50510,22/11/2026,,Bierzo mencía x1,tinto,15.00
+T-50428,11/08/2026,,Priorat joven x2,tinto,38.00
+T-50269,12/06/2025,,Corpinnat reserva x3,espumoso,72.00
+T-50165,29/12/2025,,Cava brut nature x1,espumoso,11.00
+T-50405,04/12/2024,,Champagne brut x3,espumoso,117.00
+T-50180,05/05/2026,,Fino de Jerez x3,generoso,30.00
+T-50509,12/08/2024,,Fino de Jerez x1,generoso,10.00
+T-50010,19/04/2024,,Amontillado x2,generoso,42.00
+T-50159,24/09/2024,,Bierzo mencía x1,tinto,15.00
+T-50176,04/06/2024,,Rosado de Navarra x2,rosado,18.00
+T-50288,13/02/2026,Victor.prieto@example.org,Godello x2,blanco,34.00
+T-50033,29/09/2024,,Cava brut nature x1,espumoso,11.00
+T-50443,29/04/2025,LUCIA.LOPEZ@EXAMPLE.COM,Verdejo Rueda x3,blanco,27.00
+T-50157,11/03/2024,  noelia.garrido@correo.example.com ,Cava brut nature x1,espumoso,11.00
+T-50055,13/07/2025,julia.munoz@example.org,Amontillado x1,generoso,21.00
+T-50406,06/02/2026,  ivan.sanz@example.com ,Txakoli x2,blanco,24.00
+T-50062,28/03/2024,,Rosado de Navarra x2,rosado,18.00
+T-50251,12/01/2026,,Bierzo mencía x1,tinto,15.00
+T-50478,16/10/2026,adrian.mendez@example.org,Albariño x1,blanco,14.00
+T-50030,10/05/2024,Jorge.mendez@correo.example.com,Verdejo Rueda x1,blanco,9.00
+T-50109,03/06/2024,  sofia.lopez@mail.example.net ,Amontillado x1,generoso,21.00
+T-50198,20/03/2025,,Fino de Jerez x1,generoso,10.00
+T-50353,22/04/2024,pablo.calvo@mail.example.net,Pedro Ximénez x3,generoso,54.00
+T-50468,07/03/2026,,Champagne brut x1,espumoso,39.00
+T-50408,20/10/2024,,Rioja reserva x3,tinto,66.00
+T-50369,04/02/2024,,Verdejo Rueda x2,blanco,18.00
+T-50220,15/04/2024,JORGE.MARTINEZ@CORREO.EXAMPLE.COM,Albariño x3,blanco,42.00
+T-50026,26/07/2026,IRENE.MUNOZ@CORREO.EXAMPLE.COM,Rosado Cigales x1,rosado,10.00
+T-50195,11/09/2025,,Amontillado x2,generoso,42.00
+T-50230,18/04/2024,,Rosado Cigales x1,rosado,10.00
+T-50419,23/06/2025,,Amontillado x1,generoso,21.00
+T-50366,30/11/2026,oscar.marin@example.org,Fino de Jerez x3,generoso,30.00
+T-50446,10/06/2025,sergio.prieto@correo.example.com,Champagne brut x3,espumoso,117.00
+T-50208,02/08/2025,ivan.lopez@example.org,Toro roble x3,tinto,39.00
+T-50291,29/10/2025,adrian.rubio@correo.example.com,Rosado Cigales x1,rosado,10.00
+T-50261,19/10/2024,julia.moreno@example.net,Amontillado x3,generoso,63.00
+T-50028,13/05/2026,MARIO.GARCIA@MAIL.EXAMPLE.NET,Ribera crianza x3,tinto,48.00
+T-50339,02/10/2025,,Corpinnat reserva x3,espumoso,72.00
+T-50427,07/07/2026,,Albariño x3,blanco,42.00
+T-50298,21/02/2024,,Champagne brut x1,espumoso,39.00
+T-50194,01/11/2025,,Albariño x1,blanco,14.00
+T-50527,12/03/2025,,Ribera crianza x1,tinto,16.00
+T-50412,18/10/2026,,Albariño x1,blanco,14.00
+T-50450,18/11/2026,,Cava brut nature x3,espumoso,33.00
+T-50152,02/12/2024,,Champagne brut x3,espumoso,117.00
+T-50170,22/11/2024,,Rosado Cigales x2,rosado,20.00
+T-50054,14/05/2026,LUCIA.TORRES@EXAMPLE.COM,Cava brut nature x3,espumoso,33.00
+T-50076,21/03/2025,victor.lozano@example.org,Verdejo Rueda x1,blanco,9.00
+T-50351,10/01/2026,Daniel.blanco@correo.example.com,Priorat joven x2,tinto,38.00
+T-50424,22/10/2026,Elena.medina2@correo.example.com,Cava brut nature x1,espumoso,11.00
+T-50416,03/02/2024,victor.munoz@correo.example.com,Rosado Cigales x3,rosado,30.00
+T-50209,25/08/2025,,Corpinnat reserva x1,espumoso,24.00
+T-50456,03/05/2024,ELENA.MARTINEZ@EXAMPLE.NET,Verdejo Rueda x2,blanco,18.00
+T-50120,12/06/2025,,Fino de Jerez x2,generoso,20.00
+T-50432,26/11/2026,,Amontillado x1,generoso,21.00
+T-50106,13/09/2026,  jorge.alvarez@example.net ,Rosado Cigales x3,rosado,30.00
+T-50459,08/12/2024,,Bierzo mencía x3,tinto,45.00
+T-50493,05/02/2024,  martin.lozano@example.com ,Rosado de Navarra x1,rosado,9.00
+T-50309,17/03/2024,sofia.santos@example.org,Rosado de Navarra x3,rosado,27.00
+T-50397,05/09/2024,,Fino de Jerez x1,generoso,10.00
+T-50135,01/06/2026,JAVIER.GOMEZ@EXAMPLE.ORG,Priorat joven x1,tinto,19.00
+T-50367,17/05/2025,paula.moreno@correo.example.com,Rosado de Navarra x1,rosado,9.00
+T-50514,15/09/2024,,Albariño x1,blanco,14.00
+T-50431,23/09/2025,  alba.rubio@mail.example.net ,Toro roble x3,tinto,39.00
+T-50239,19/03/2026,,Cava brut nature x3,espumoso,33.00
+T-50143,28/11/2024,  laura.molina@example.com ,Rosado Cigales x3,rosado,30.00
+T-50290,19/06/2024,adrian.rubio@correo.example.com,Rosado Cigales x3,rosado,30.00
+T-50398,02/10/2025,Begona.sanz@correo.example.com,Cava brut nature x2,espumoso,22.00
+T-50483,19/06/2024,,Cava brut nature x2,espumoso,22.00
+T-50313,13/08/2024,,Amontillado x1,generoso,21.00
+T-50232,07/11/2024,DANIEL.SANTOS@EXAMPLE.COM,Fino de Jerez x1,generoso,10.00
+T-50196,06/05/2024,paula.fernandez@mail.example.net,Amontillado x2,generoso,42.00
+T-50491,05/07/2024,,Albariño x1,blanco,14.00
+T-50315,30/10/2025,,Rosado Cigales x1,rosado,10.00
+T-50060,26/04/2024,,Champagne brut x1,espumoso,39.00
+T-50316,15/02/2026,marta.romero@example.org,Rosado Cigales x2,rosado,20.00
+T-50164,11/12/2025,,Rosado Cigales x1,rosado,10.00
+T-50505,03/11/2024,,Amontillado x1,generoso,21.00
+T-50065,29/11/2024,,Toro roble x1,tinto,13.00
+T-50508,08/07/2025,,Corpinnat reserva x1,espumoso,24.00
+T-50488,27/02/2025,,Amontillado x1,generoso,21.00
+T-50328,28/09/2025,  elena.iglesias@example.net ,Godello x2,blanco,34.00
+T-50128,13/09/2024,  ines.vazquez@example.net ,Cava brut nature x1,espumoso,11.00
+T-50162,22/07/2025,noelia.garrido@correo.example.com,Pedro Ximénez x1,generoso,18.00
+T-50272,20/12/2025,noelia.nunez@mail.example.net,Cava brut nature x1,espumoso,11.00
+T-50258,16/07/2024,julia.moreno@example.net,Fino de Jerez x1,generoso,10.00
+T-50182,29/01/2026,,Rosado de Navarra x3,rosado,27.00
+T-50068,18/06/2025,NOELIA.ALVAREZ@MAIL.EXAMPLE.NET,Bierzo mencía x2,tinto,30.00
+T-50179,21/02/2025,,Verdejo Rueda x2,blanco,18.00
+T-50381,06/11/2024,,Pedro Ximénez x3,generoso,54.00
+T-50013,24/07/2025,IRENE.SANZ@EXAMPLE.NET,Toro roble x2,tinto,26.00
+T-50448,20/03/2025,lucia.castro@correo.example.com,Champagne brut x3,espumoso,117.00
+T-50245,01/04/2025,,Amontillado x2,generoso,42.00
+T-50079,12/08/2025,,Txakoli x1,blanco,12.00
+T-50472,19/05/2024,,Albariño x1,blanco,14.00
+T-50138,25/09/2025,CLAUDIA.CANO@MAIL.EXAMPLE.NET,Priorat joven x1,tinto,19.00
+T-50175,08/04/2025,,Txakoli x3,blanco,36.00
+T-50323,14/03/2024,,Txakoli x1,blanco,12.00
+T-50229,22/09/2024,,Fino de Jerez x1,generoso,10.00
+T-50034,20/10/2026,oscar.marin@example.com,Rosado de Navarra x2,rosado,18.00
+T-50092,25/08/2026,,Toro roble x1,tinto,13.00
+T-50452,05/04/2024,Noelia.munoz@example.com,Cava brut nature x2,espumoso,22.00
+T-50142,10/05/2025,ainhoa.serrano@example.com,Pedro Ximénez x3,generoso,54.00
+T-50185,09/11/2026,hugo.gomez@example.net,Corpinnat reserva x3,espumoso,72.00
+T-50297,25/05/2026,  ines.blanco@mail.example.net ,Cava brut nature x1,espumoso,11.00
+T-50307,30/09/2026,,Rosado de Navarra x1,rosado,9.00
+T-50139,29/09/2024,Ainhoa.serrano@example.com,Priorat joven x1,tinto,19.00
+T-50181,28/09/2026,,Rosado de Navarra x2,rosado,18.00
+T-50262,15/09/2024,Jose.blanco@example.net,Albariño x3,blanco,42.00
+T-50374,09/01/2025,,Pedro Ximénez x1,generoso,18.00
+T-50059,30/10/2026,RAQUEL.MOLINA@CORREO.EXAMPLE.COM,Cava brut nature x2,espumoso,22.00
+T-50205,06/04/2024,noelia.medina@mail.example.net,Albariño x3,blanco,42.00
+T-50189,10/06/2025,,Pedro Ximénez x1,generoso,18.00
+T-50036,05/09/2024,LAURA.MORENO@EXAMPLE.ORG,Rosado de Navarra x2,rosado,18.00
+T-50282,30/08/2025,,Godello x3,blanco,51.00
+T-50426,04/03/2025,,Albariño x3,blanco,42.00
+T-50145,10/04/2025,Laura.molina@example.com,Rosado Cigales x2,rosado,20.00
+T-50210,15/05/2026,  andres.medina@mail.example.net ,Corpinnat reserva x2,espumoso,48.00
+T-50037,07/07/2025,laura.moreno@example.org,Rosado Cigales x1,rosado,10.00
+T-50361,17/12/2024,,Pedro Ximénez x2,generoso,36.00
+T-50439,19/10/2025,tomas.sanchez@example.com,Rioja reserva x3,tinto,66.00
+T-50247,07/06/2025,ALBA.CANO@CORREO.EXAMPLE.COM,Priorat joven x2,tinto,38.00
+T-50100,10/07/2026,marta.vazquez@mail.example.net,Txakoli x1,blanco,12.00
+T-50317,08/10/2026,,Rosado Cigales x1,rosado,10.00
+T-50051,09/06/2024,,Cava brut nature x3,espumoso,33.00
+T-50265,01/06/2024,,Cava brut nature x3,espumoso,33.00
+T-50080,15/09/2024,Martin.rubio@example.com,Rosado de Navarra x3,rosado,27.00
+T-50296,10/03/2026,,Corpinnat reserva x3,espumoso,72.00
+T-50066,02/03/2025,Noelia.alvarez@mail.example.net,Bierzo mencía x1,tinto,15.00
+T-50207,06/08/2025,,Godello x3,blanco,51.00
+T-50284,09/08/2024,,Albariño x3,blanco,42.00
+T-50099,30/11/2025,marta.vazquez@mail.example.net,Pedro Ximénez x1,generoso,18.00
+T-50500,10/05/2025,,Rosado Cigales x1,rosado,10.00
+T-50277,26/10/2026,,Fino de Jerez x1,generoso,10.00
+T-50383,02/05/2025,,Ribera crianza x3,tinto,48.00
+T-50015,06/08/2024,tomas.guerrero@example.org,Amontillado x1,generoso,21.00
+T-50193,16/10/2024,MARIA.CORTES@EXAMPLE.NET,Godello x2,blanco,34.00
+T-50477,16/10/2025,ADRIAN.MENDEZ@EXAMPLE.ORG,Godello x1,blanco,17.00
+T-50294,03/09/2026,,Champagne brut x1,espumoso,39.00
+T-50144,23/12/2024,,Pedro Ximénez x1,generoso,18.00
+T-50155,07/05/2026,  andres.calvo@example.com ,Champagne brut x1,espumoso,39.00
+T-50063,20/04/2024,Noelia.alvarez@mail.example.net,Rioja reserva x1,tinto,22.00
+T-50356,16/03/2024,,Godello x1,blanco,17.00
+T-50364,10/06/2026,,Cava brut nature x1,espumoso,11.00
+T-50166,01/03/2026,noelia.garrido@correo.example.com,Amontillado x1,generoso,21.00
+T-50343,05/09/2024,,Fino de Jerez x3,generoso,30.00
+T-50011,19/09/2024,,Amontillado x1,generoso,21.00
+T-50248,06/03/2024,RUBEN.GOMEZ@EXAMPLE.ORG,Albariño x1,blanco,14.00
+T-50022,30/06/2024,Irene.munoz@correo.example.com,Rosado de Navarra x3,rosado,27.00
+T-50484,02/03/2025,,Pedro Ximénez x1,generoso,18.00
+T-50053,27/09/2025,lucia.torres@example.com,Cava brut nature x3,espumoso,33.00
+T-50087,04/08/2024,,Rosado Cigales x1,rosado,10.00
+T-50399,05/05/2026,Begona.sanz@correo.example.com,Cava brut nature x3,espumoso,33.00
+T-50283,23/10/2026,,Rosado Cigales x1,rosado,10.00
+T-50390,10/06/2025,,Fino de Jerez x1,generoso,10.00
+T-50024,17/05/2026,Irene.munoz@correo.example.com,Champagne brut x1,espumoso,39.00
+T-50304,28/03/2024,,Rosado Cigales x1,rosado,10.00
+T-50003,27/10/2026,Jorge.ramos@example.net,Txakoli x2,blanco,24.00
+T-50168,30/11/2024,TOMAS.MUNOZ@MAIL.EXAMPLE.NET,Pedro Ximénez x1,generoso,18.00
+T-50420,07/11/2025,,Rosado Cigales x3,rosado,30.00
+T-50133,06/01/2025,  javier.gomez@example.org ,Toro roble x1,tinto,13.00
+T-50367,17/05/2025,paula.moreno@correo.example.com,Rosado de Navarra x1,rosado,9.00
+T-50039,15/10/2026,nuria.marin@mail.example.net,Bierzo mencía x3,tinto,45.00
+T-50389,19/05/2024,ADRIAN.NUNEZ@EXAMPLE.ORG,Fino de Jerez x3,generoso,30.00
+T-50111,10/02/2025,sofia.lopez@mail.example.net,Amontillado x3,generoso,63.00
+T-50105,12/10/2025,Jorge.alvarez@example.net,Rosado de Navarra x1,rosado,9.00
+T-50007,27/02/2025,Victor.lozano@correo.example.com,Godello x1,blanco,17.00
+T-50330,06/04/2026,,Albariño x1,blanco,14.00
+T-50031,06/10/2024,jorge.mendez@correo.example.com,Verdejo Rueda x1,blanco,9.00
+T-50192,27/03/2024,maria.cortes@example.net,Godello x3,blanco,51.00
+T-50238,12/09/2024,,Rosado Cigales x1,rosado,10.00
+T-50264,29/10/2025,Jose.blanco@example.net,Priorat joven x1,tinto,19.00
+T-50469,30/09/2026,LUCIA.MUNOZ2@MAIL.EXAMPLE.NET,Cava brut nature x1,espumoso,11.00
+T-50006,22/11/2024,victor.lozano@correo.example.com,Txakoli x1,blanco,12.00
+T-50332,29/10/2026,,Champagne brut x1,espumoso,39.00
+T-50202,14/03/2024,ainhoa.molina@mail.example.net,Rosado Cigales x3,rosado,30.00
+T-50224,03/09/2024,,Godello x3,blanco,51.00
+T-50197,11/10/2024,paula.fernandez@mail.example.net,Txakoli x1,blanco,12.00
+T-50094,02/08/2025,HUGO.LOZANO@EXAMPLE.NET,Godello x1,blanco,17.00
+T-50354,21/05/2026,,Amontillado x2,generoso,42.00
+T-50004,16/11/2026,jorge.ramos@example.net,Amontillado x2,generoso,42.00
+T-50526,19/11/2024,,Corpinnat reserva x1,espumoso,24.00
+T-50333,10/05/2024,noelia.medina2@example.net,Godello x1,blanco,17.00
+T-50222,07/03/2026,,Godello x1,blanco,17.00
+T-50042,20/06/2025,RAQUEL.IGLESIAS@MAIL.EXAMPLE.NET,Verdejo Rueda x1,blanco,9.00
+T-50051,09/06/2024,,Cava brut nature x3,espumoso,33.00
+T-50226,02/01/2026,,Godello x2,blanco,34.00
+T-50098,05/03/2024,Marta.vazquez@mail.example.net,Godello x2,blanco,34.00
+T-50078,22/10/2026,VICTOR.LOZANO@EXAMPLE.ORG,Verdejo Rueda x2,blanco,18.00
+T-50161,08/04/2025,,Ribera crianza x2,tinto,32.00
+T-50132,16/10/2024,,Toro roble x1,tinto,13.00
+T-50312,09/07/2024,  marta.romero@example.org ,Txakoli x1,blanco,12.00
+T-50236,06/10/2026,  daniel.santos@example.com ,Champagne brut x3,espumoso,117.00
+T-50020,08/10/2025,,Cava brut nature x3,espumoso,33.00
+T-50522,30/06/2024,,Toro roble x1,tinto,13.00
+T-50045,21/05/2025,,Rioja reserva x2,tinto,44.00
+T-50368,20/11/2025,  paula.moreno@correo.example.com ,Champagne brut x3,espumoso,117.00
+T-50497,15/09/2025,,Rioja reserva x1,tinto,22.00
+T-50504,05/03/2026,,Rioja reserva x1,tinto,22.00
+T-50495,23/04/2026,,Corpinnat reserva x1,espumoso,24.00
+T-50319,15/09/2024,,Rosado de Navarra x3,rosado,27.00
+T-50436,26/04/2024,tomas.sanchez@example.com,Ribera crianza x1,tinto,16.00
+T-50409,04/02/2024,MARTA.MUNOZ@EXAMPLE.COM,Rosado Cigales x1,rosado,10.00
+T-50499,20/05/2026,,Rosado de Navarra x1,rosado,9.00
+T-50050,05/07/2024,Victor.navarro@example.com,Toro roble x2,tinto,26.00
+T-50038,12/04/2026,,Champagne brut x1,espumoso,39.00
+T-50141,17/04/2025,ainhoa.serrano@example.com,Rioja reserva x2,tinto,44.00
+T-50253,02/08/2024,,Ribera crianza x1,tinto,16.00
+T-50081,12/11/2025,,Priorat joven x3,tinto,57.00
+T-50122,18/05/2024,,Rosado Cigales x2,rosado,20.00
+T-50240,31/03/2026,Inigo.castro@example.net,Cava brut nature x1,espumoso,11.00
+T-50227,08/11/2025,,Verdejo Rueda x2,blanco,18.00
+T-50379,06/10/2025,Ainhoa.romero@example.net,Pedro Ximénez x1,generoso,18.00
+T-50342,06/09/2025,andres.serrano@example.org,Ribera crianza x1,tinto,16.00
+T-50127,26/10/2026,,Txakoli x1,blanco,12.00
+T-50475,23/01/2025,,Rosado de Navarra x1,rosado,9.00
+T-50057,08/08/2024,,Pedro Ximénez x3,generoso,54.00
+T-50091,04/08/2026,,Pedro Ximénez x1,generoso,18.00
+T-50279,26/09/2024,rocio.munoz@example.net,Godello x2,blanco,34.00
+T-50512,29/07/2024,,Rosado de Navarra x1,rosado,9.00
+T-50320,07/09/2024,alba.marin@correo.example.com,Godello x3,blanco,51.00
+T-50089,26/07/2026,,Albariño x1,blanco,14.00
+T-50151,18/09/2024,,Corpinnat reserva x3,espumoso,72.00
+T-50287,19/09/2025,victor.prieto@example.org,Corpinnat reserva x1,espumoso,24.00
+T-50191,20/10/2024,,Verdejo Rueda x1,blanco,9.00
+T-50329,21/12/2025,  elena.iglesias@example.net ,Txakoli x1,blanco,12.00
+T-50275,30/12/2024,irene.alvarez@example.org,Rosado Cigales x3,rosado,30.00
+T-50129,14/02/2025,ines.vazquez@example.net,Rosado Cigales x1,rosado,10.00
+T-50228,17/04/2024,sergio.sanchez@correo.example.com,Rosado de Navarra x1,rosado,9.00
+T-50070,21/09/2026,Noelia.alvarez@mail.example.net,Pedro Ximénez x1,generoso,18.00
+T-50077,07/08/2026,victor.lozano@example.org,Txakoli x3,blanco,36.00
+T-50018,27/06/2025,TOMAS.GUERRERO@EXAMPLE.ORG,Fino de Jerez x1,generoso,10.00
+T-50521,18/07/2026,,Priorat joven x1,tinto,19.00
+T-50358,13/01/2025,begona.serrano@example.org,Cava brut nature x1,espumoso,11.00
+T-50103,10/04/2025,marta.dominguez@mail.example.net,Albariño x1,blanco,14.00
+T-50440,11/10/2024,ana.lopez@mail.example.net,Rosado de Navarra x2,rosado,18.00
+T-50178,14/01/2025,,Txakoli x1,blanco,12.00
+T-50340,25/06/2024,  andres.serrano@example.org ,Rioja reserva x1,tinto,22.00
+T-50041,20/12/2025,,Pedro Ximénez x1,generoso,18.00
+T-50084,25/09/2024,,Toro roble x2,tinto,26.00
+T-50528,24/04/2026,,Amontillado x1,generoso,21.00
+T-50273,23/11/2025,Claudia.romero@example.com,Fino de Jerez x2,generoso,20.00
+T-50473,31/07/2024,Adrian.mendez@example.org,Verdejo Rueda x2,blanco,18.00
+T-50375,26/01/2025,,Fino de Jerez x1,generoso,10.00
+T-50318,28/06/2024,  elena.munoz@example.net ,Rosado de Navarra x1,rosado,9.00
+T-50377,29/01/2025,ainhoa.romero@example.net,Fino de Jerez x1,generoso,10.00
+T-50525,31/03/2025,,Fino de Jerez x1,generoso,10.00
+T-50490,13/01/2024,  andres.perez@example.net ,Champagne brut x1,espumoso,39.00
+T-50188,16/07/2024,Ainhoa.romero@example.org,Priorat joven x1,tinto,19.00
+T-50479,21/02/2025,,Champagne brut x3,espumoso,117.00
+T-50442,13/07/2024,,Verdejo Rueda x1,blanco,9.00
+T-50040,24/02/2024,ADRIAN.CASTRO@CORREO.EXAMPLE.COM,Amontillado x3,generoso,63.00
+T-50460,10/12/2025,PAULA.GOMEZ@CORREO.EXAMPLE.COM,Rosado de Navarra x2,rosado,18.00
+T-50246,26/07/2024,ALBA.CANO@CORREO.EXAMPLE.COM,Albariño x3,blanco,42.00
