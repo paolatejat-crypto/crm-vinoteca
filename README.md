@@ -2,7 +2,7 @@
 
 > Proyecto individual "Build your own CRM". **Negocio y datos 100 % inventados**: ningún nombre, email ni teléfono pertenece a una persona real (los emails usan dominios reservados para ejemplos, `example.com/.net/.org`).
 
-**Web en vivo:** `https://TU-PROYECTO.vercel.app` ← *(pon aquí tu URL de Vercel)*
+**Web en vivo:** https://crm-vinoteca.vercel.app
 
 ## El negocio y el problema
 
