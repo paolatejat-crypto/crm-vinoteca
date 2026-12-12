@@ -1,87 +1,87 @@
-# Vinoteca Lumbre · CRM (fuente única de verdad de clientes)
+# Vinoteca Lumbre · CRM (single source of truth for customers)
 
-> Proyecto individual "Build your own CRM". **Negocio y datos 100 % inventados**: ningún nombre, email ni teléfono pertenece a una persona real (los emails usan dominios reservados para ejemplos, `example.com/.net/.org`).
+> Individual project "Build your own CRM". **The business and all data are invented**: no name, email or phone number belongs to a real person (emails use domains reserved for examples, `example.com/.net/.org`).
 
-**Web en vivo:** https://crm-vinoteca.vercel.app
+**Live site:** https://crm-vinoteca.vercel.app
 
-## El negocio y el problema
+## The business and the problem
 
-Vinoteca Lumbre es una tienda de vinos de barrio en Madrid que vende en su local, en su tienda online y organiza catas cada mes. Cada canal guarda a sus clientes a su manera: la web por email, la caja por el email del ticket (cuando el cliente lo da) y las catas por el móvil apuntado en un formulario, sin email. La tienda cree tener **1.363 registros de clientes**, pero son **335 personas**. No sabe que quien vino a la cata del jueves es el mismo que compra Albariño online, ni a cuántos puede escribir legalmente. Sin una fuente única de verdad no puede premiar a sus mejores clientes, ni convertir a los asistentes a catas que nunca compraron, y gasta descuentos en gente que habría comprado igual.
+Vinoteca Lumbre is a neighbourhood wine shop in Madrid that sells in its store, through its online shop, and runs a tasting every month. Each channel keeps its customers its own way: the website by email, the till by the e-receipt email (when the customer gives one) and the tastings by a mobile number written on a form, with no email. The shop thinks it has **1,363 customer records**, but they are **335 people**. It does not know that the person at Thursday's tasting is the same one who buys Albariño online, or how many of them it may legally contact. Without a single source of truth it cannot reward its best customers, cannot convert tasting guests who never bought, and spends discounts on people who would have bought anyway.
 
-## El modelo en un dibujo
+## The model in one picture
 
 ```
 source_online_orders ─┐
 source_store_tickets ─┼──<  contact_source_link  >──  contact  ──<  interaction
-source_tasting_signups┘   (qué fila es qué persona     │  ▲
-                           y con qué regla)             │  └─ merged_into: el número "muerto" apunta al superviviente
-                                                        └──<  identity_review (posibles coincidencias que decide un humano)
-segment: guarda la REGLA (JSON) de cada audiencia, nunca la lista
+source_tasting_signups┘   (which row is which person     │  ▲
+                           and by which rule)            │  └─ merged_into: a "dead" number points to the survivor
+                                                         └──<  identity_review (possible matches a human decides)
+segment: stores the RULE (JSON) of each audience, never the list
 ```
 
-- **`contact`**: una fila por persona. Su `contact_id` lo crea el CRM y no cambia nunca. El email y el móvil sirven para *encontrar* a alguien, no son su clave.
-- **`interaction`**: todo lo que hizo cada persona (pedidos online, compras en tienda, catas), con fecha.
-- **Fuentes en bruto + tabla de enlace**: las filas tal y como llegaron, sin limpiar, y un registro de qué fila se convirtió en qué persona y por qué regla. Así cualquier unión se puede explicar y deshacer.
+- **`contact`**: one row per person. Its `contact_id` is minted by the CRM and never changes. Email and mobile are how we *find* someone, not their key.
+- **`interaction`**: everything each person did (online orders, in-store purchases, tastings), with a date.
+- **Raw sources + link table**: the rows exactly as they arrived, uncleaned, and a record of which row became which person and by which rule. Any merge can be explained and undone.
 
-Detalle completo: [docs/modelo-de-datos.md](docs/modelo-de-datos.md).
+Full detail: [docs/data-model.md](docs/data-model.md).
 
-## La regla de identidad en cinco líneas
+## The identity rule in five lines
 
-1. **Email igual** (sin espacios, minúsculas) → misma persona, se une sola.
-2. **Sin email, mismo móvil** (formato +34XXXXXXXXX) → misma persona, se une sola.
-3. **Mismo móvil, emails distintos** → se fusiona y se marca; sobrevive el número de cliente más antiguo.
-4. **Mismo nombre + misma ciudad, nada más en común** → **no se une**; va a una cola de revisión humana.
-5. **Nada coincide** → persona nueva con su propio número.
+1. **Same email** (trimmed, lowercase) → same person, merged automatically.
+2. **No email, same mobile** (as +34XXXXXXXXX) → same person, merged automatically.
+3. **Same mobile, different emails** → merged and flagged; the oldest customer number survives.
+4. **Same name + same city, nothing else in common** → **not merged**; sent to a human review queue.
+5. **Nothing matches** → a new person with their own number.
 
-| Pasada | Regla | Filas de origen |
+| Pass | Rule | Source rows |
 |---|---|---:|
-| 1 | Email exacto | 577 |
-| 2 | Móvil exacto | 142 |
-| 3 | Mismo móvil, otro email (fusión marcada) | 18 |
-| 4 | Nombre + ciudad → revisión | 5 |
-| 5 | Persona nueva | 330 |
-| 0 | Fila duplicada idéntica | 15 |
-| — | Sin resolver (ticket anónimo, sin ningún dato) | 276 |
-| | **Total** | **1.363** |
+| 1 | Exact email | 577 |
+| 2 | Exact mobile | 142 |
+| 3 | Same mobile, different email (flagged merge) | 18 |
+| 4 | Name + city → review | 5 |
+| 5 | New person | 330 |
+| 0 | Identical duplicate row | 15 |
+| — | Unresolved (anonymous receipt, no data at all) | 276 |
+| | **Total** | **1,363** |
 
-**Comprobado contra la verdad.** El generador de datos guarda quién es quién de verdad ([data/ground_truth.json](data/ground_truth.json)). De 313 personas reales identificables, el CRM crea 335 contactos. La diferencia se explica entera: +20 personas que compran en tienda dando su email y van a catas dando sólo el móvil (no hay ningún dato en común, así que no se pueden unir sin adivinar), +5 que están en la cola de revisión esperando a un humano y −3 parejas que comparten el email familiar y la pasada 1 une por error (el CRM las detecta y las enseña). Las 12 personas con dos emails y un mismo móvil se fusionan las 12, y los 15 duplicados exactos se detectan los 15.
+**Checked against the truth.** The data generator records who is really who ([data/ground_truth.json](data/ground_truth.json)). Out of 313 real, identifiable people, the CRM creates 335 contacts. The gap is fully explained: +20 people who shop in store giving their email and come to tastings giving only their mobile (they share no data point, so they cannot be joined without guessing), +5 waiting in the review queue for a human, and −3 couples who share the family email and get wrongly merged by pass 1 (the CRM detects and shows them). All 12 people with two emails and one mobile are merged, and all 15 exact duplicates are caught.
 
-## Los seis números de calidad (a 06/12/2026, último día con datos)
+## The six data-quality numbers (as of 6 Dec 2026, the last day with data)
 
-| Número | Valor | Sobre |
+| Number | Value | Out of |
 |---|---:|---|
-| Contactos con email utilizable | 276 (82,4 %) | 335 contactos |
-| Contactos con consentimiento (email o WhatsApp) | 183 (54,6 %) | 335 contactos |
-| Filas de origen unidas a una persona existente | 737 (54,1 %) | 1.363 filas |
-| Filas de origen sin resolver | 276 (20,2 %) | 1.363 filas |
-| Contactos sin actividad en 24 meses | 41 (12,2 %) | 335 contactos |
-| Contactos sin ningún canal disponible | 152 (45,4 %) | 335 contactos |
+| Contacts with a usable email | 276 (82.4%) | 335 contacts |
+| Contacts with consent (email or WhatsApp) | 183 (54.6%) | 335 contacts |
+| Source rows joined to an existing person | 737 (54.1%) | 1,363 rows |
+| Source rows left unresolved | 276 (20.2%) | 1,363 rows |
+| Contacts with no interaction in 24 months | 41 (12.2%) | 335 contacts |
+| Contacts reachable on no channel | 152 (45.4%) | 335 contacts |
 
-**Qué debería hacer la tienda:** 137 personas tienen un email válido pero no nos han dado permiso para escribirles; 63 de ellas sólo compran en la tienda física, donde nadie les pregunta. Pedir el permiso en caja (con algo a cambio, como prioridad en las catas) es la forma más barata de crecer la audiencia. Y el 20 % de las filas son ventas en tienda sin dueño: hace falta capturar la identidad en caja.
+**What the shop should do:** 137 people have a valid email but have never given permission to be contacted; 63 of them only buy in the physical store, where nobody asks. Asking for consent at the till (offering priority booking for tastings in return) is the cheapest way to grow the audience. And 20% of source rows are in-store sales with no owner: the shop needs to capture identity at the till.
 
-## Activación
+## Activation
 
-Cuatro segmentos funcionando (con recuento en vivo y exportación a CSV) y un journey especificado con su grupo de control: [docs/plan-de-activacion.md](docs/plan-de-activacion.md).
+Four working segments (live count and CSV export) and one journey trigger specified with its control group: [docs/activation-plan.md](docs/activation-plan.md).
 
-## Qué construiría después
+## What I would build next
 
-1. Botones "son la misma persona / no lo son" en la cola de revisión, que fusionen o descarten guardando quién lo decidió.
-2. Deshacer una fusión desde la ficha (los datos ya lo permiten: `original_contact_id` en la tabla de enlace).
-3. Tarjeta de socio en caja para que los tickets dejen de ser anónimos.
-4. Historial de consentimiento completo (cada sí/no con fecha) en su propia tabla, en vez de quedarse sólo con el último.
+1. "Same person / not the same" buttons on the review queue, which merge or dismiss and record who decided.
+2. Undo a merge from the contact page (the data already allows it: `original_contact_id` in the link table).
+3. A loyalty card at the till so receipts stop being anonymous.
+4. A full consent history (every yes/no with its date) in its own table, instead of keeping only the latest answer.
 
-## Cómo está hecho
+## How it is built
 
 Next.js (TypeScript, App Router) + Tailwind · Supabase (Postgres) · GitHub · Vercel.
 
-- `supabase/schema.sql`: tablas, normalización, las 5 pasadas (`run_resolution()`), atributos derivados (`contact_profile`), segmentos y calidad.
-- `data/*.csv`: las tres fuentes inventadas. `scripts/generate_data.py` las genera con defectos a propósito y guarda la verdad.
-- `scripts/build_seed.py`: convierte los CSV en `supabase/seed.sql` y `supabase/setup_all.sql`.
-- `scripts/check_resolution.py`: compara la resolución con la verdad.
-- `app/`: las pantallas (contactos, ficha, segmentos, calidad, modelo).
+- `supabase/schema.sql`: tables, normalisation, the 5 passes (`run_resolution()`), derived attributes (`contact_profile`), segments and quality.
+- `data/*.csv`: the three invented sources. `scripts/generate_data.py` creates them with deliberate defects and saves the ground truth.
+- `scripts/build_seed.py`: turns the CSVs into `supabase/seed.sql` and `supabase/setup_all.sql`.
+- `scripts/check_resolution.py`: compares the resolution with the ground truth.
+- `app/`: the screens (contacts, contact detail, segments, data quality, model).
 
-Para ponerlo en marcha: [docs/PUBLICAR.md](docs/PUBLICAR.md).
+To run it yourself: [docs/DEPLOY.md](docs/DEPLOY.md).
 
-## Uso de IA
+## Use of AI
 
-Construido con Claude (Anthropic) como asistente de programación: código, SQL, generación de datos y borradores de la documentación. Lo que salió mal y cómo se corrigió está en [docs/log-ia.md](docs/log-ia.md).
+Built with Claude (Anthropic) as a coding assistant: code, SQL, data generation and first drafts of the documentation. What went wrong and how it was fixed is in [docs/ai-log.md](docs/ai-log.md).

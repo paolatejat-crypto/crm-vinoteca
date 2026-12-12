@@ -1,7 +1,7 @@
 """
-Compara la resolución de identidad del CRM con la "verdad" que guardó el generador de datos.
-Uso:  DATABASE_URL="postgresql://..." python3 scripts/check_resolution.py data/ground_truth.json
-(necesita psql instalado; DATABASE_URL es la cadena de conexión de Supabase → Connect)
+Compares the CRM identity resolution with the "ground truth" saved by the data generator.
+Usage:  DATABASE_URL="postgresql://..." python3 scripts/check_resolution.py data/ground_truth.json
+(needs psql; DATABASE_URL is the Supabase connection string, from the Connect button)
 """
 import json, os, subprocess, collections, sys
 t=json.load(open(sys.argv[1] if len(sys.argv) > 1 else "data/ground_truth.json"))

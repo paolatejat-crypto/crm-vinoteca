@@ -8,20 +8,20 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: "CRM · Vinoteca Lumbre",
-  description: "Fuente única de verdad de clientes de una vinoteca (proyecto con datos inventados)",
+  description: "Single customer view for a wine shop (student project, invented data)",
 };
 
 const NAV = [
-  ["/", "Inicio"],
-  ["/contacts", "Contactos"],
-  ["/segments", "Segmentos"],
-  ["/quality", "Calidad de datos"],
-  ["/model", "Modelo y regla de identidad"],
+  ["/", "Home"],
+  ["/contacts", "Contacts"],
+  ["/segments", "Segments"],
+  ["/quality", "Data quality"],
+  ["/model", "Data model & identity rule"],
 ] as const;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
         <header className="border-b border-stone-200 bg-white">
           <div className="mx-auto max-w-6xl px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         <main className="mx-auto w-full max-w-6xl px-4 py-6 flex-1">{children}</main>
         <footer className="border-t border-stone-200 py-4 text-center text-xs text-stone-500">
-          Proyecto académico. Negocio y datos 100 % inventados: ninguna persona de esta web existe.
+          Student project. The business and all data are invented: no person on this site exists.
         </footer>
       </body>
     </html>

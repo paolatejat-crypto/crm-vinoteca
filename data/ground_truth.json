@@ -12,10 +12,10 @@
    "online_orders": 8,
    "store_tickets": 7
   },
-  "date_formats": "online_orders: yyyy-mm-dd · store_tickets y tasting_signups: dd/mm/yyyy",
+  "date_formats": "online_orders: yyyy-mm-dd · store_tickets and tasting_signups: dd/mm/yyyy",
   "phone_formats": "612345678, 612 34 56 78, +34 612 345 678, 612-345-678, 0034612345678, (612) 345 678",
-  "email_formats": "mayúsculas, primera letra en mayúscula y espacios delante/detrás",
-  "name_formats": "MAYÚSCULAS, sin tildes, minúsculas y dobles espacios"
+  "email_formats": "upper case, capitalised first letter and leading/trailing spaces",
+  "name_formats": "UPPER CASE, accents dropped, lower case and double spaces"
  },
  "rows": {
   "online_orders": 627,
@@ -55,7 +55,7 @@
   295,
   146
  ],
- "note": "Las personas que comparten email (parejas) se fusionarán por error en la pasada 1: es la limitación conocida de usar el email como clave de coincidencia.",
+ "note": "People sharing an email (couples) will be wrongly merged in pass 1: the known limit of using email as a matching key.",
  "row_to_person": {
   "online_orders": [
    [

@@ -10,7 +10,7 @@ const PAGE = 25;
 export default async function Contacts({ searchParams }: PageProps<"/contacts">) {
   const sp = await searchParams;
   const rawQ = typeof sp.q === "string" ? sp.q : "";
-  // sólo letras, números y lo que aparece en emails/teléfonos: evita romper el filtro
+  // letters, digits and email/phone characters only, so the filter cannot break
   const q = rawQ.replace(/[^\p{L}\p{N}@.+\- ]/gu, "").trim();
   const stage = typeof sp.stage === "string" && sp.stage in STAGE_LABEL ? sp.stage : "";
   const page = Math.max(1, Number(sp.page) || 1);
@@ -32,32 +32,32 @@ export default async function Contacts({ searchParams }: PageProps<"/contacts">)
 
   return (
     <div>
-      <PageTitle title="Contactos">
-        Una fila por persona real, con su número de cliente propio. Ordenados por valor (lo que han gastado).
+      <PageTitle title="Contacts">
+        One row per real person, with their own customer number. Sorted by value (total spend).
       </PageTitle>
 
       <form className="mb-4 flex flex-wrap gap-2" action="/contacts">
-        <input name="q" defaultValue={q} placeholder="Nombre, email, móvil o nº de cliente" className="w-72 rounded border border-stone-300 bg-white px-3 py-1.5 text-sm" />
+        <input name="q" defaultValue={q} placeholder="Name, email, mobile or customer no." className="w-72 rounded border border-stone-300 bg-white px-3 py-1.5 text-sm" />
         <select name="stage" defaultValue={stage} className="rounded border border-stone-300 bg-white px-2 py-1.5 text-sm">
-          <option value="">Todas las etapas</option>
+          <option value="">All stages</option>
           {Object.entries(STAGE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
-        <button className="rounded bg-wine px-4 py-1.5 text-sm text-white">Buscar</button>
-        {(q || stage) && <Link href="/contacts" className="self-center text-sm text-stone-500 underline">Limpiar</Link>}
+        <button className="rounded bg-wine px-4 py-1.5 text-sm text-white">Search</button>
+        {(q || stage) && <Link href="/contacts" className="self-center text-sm text-stone-500 underline">Clear</Link>}
       </form>
 
-      <p className="mb-2 text-sm text-stone-600">{num(total)} contactos</p>
+      <p className="mb-2 text-sm text-stone-600">{num(total)} contacts</p>
       <div className="overflow-x-auto rounded-lg border border-stone-200 bg-white">
         <table className="text-sm">
           <thead>
-            <tr><th>Nº</th><th>Nombre</th><th>Email / móvil</th><th>Etapa</th><th>Consentimiento</th><th>Fuentes</th><th className="num">Compras</th><th className="num">Valor</th><th>Última compra</th></tr>
+            <tr><th>No.</th><th>Name</th><th>Email / mobile</th><th>Stage</th><th>Consent</th><th>Sources</th><th className="num">Purchases</th><th className="num">Value</th><th>Last purchase</th></tr>
           </thead>
           <tbody>
             {rows.map((c) => (
               <tr key={c.contact_id} className="hover:bg-stone-50">
                 <td className="font-mono text-xs"><Link className="link" href={`/contacts/${c.contact_id}`}>#{c.contact_id}</Link></td>
-                <td><Link href={`/contacts/${c.contact_id}`} className="hover:underline">{c.display_name ?? <span className="text-stone-400">(sin nombre)</span>}</Link><div className="text-xs text-stone-500">{c.city}</div></td>
-                <td className="text-xs">{c.email_norm ?? <span className="text-stone-400">sin email</span>}<div className="text-stone-500">{c.phone_norm ?? "sin móvil"}</div></td>
+                <td><Link href={`/contacts/${c.contact_id}`} className="hover:underline">{c.display_name ?? <span className="text-stone-400">(no name)</span>}</Link><div className="text-xs text-stone-500">{c.city}</div></td>
+                <td className="text-xs">{c.email_norm ?? <span className="text-stone-400">no email</span>}<div className="text-stone-500">{c.phone_norm ?? "no mobile"}</div></td>
                 <td><StageBadge stage={c.lifecycle_stage} /></td>
                 <td className="space-y-1">
                   <div><ConsentBadge label="Email" ok={c.consent_email} reachable={c.email_reachable} /></div>
@@ -69,15 +69,15 @@ export default async function Contacts({ searchParams }: PageProps<"/contacts">)
                 <td className="text-xs">{day(c.last_purchase_at)}</td>
               </tr>
             ))}
-            {rows.length === 0 && <tr><td colSpan={9} className="py-6 text-center text-stone-500">Nadie coincide con la búsqueda.</td></tr>}
+            {rows.length === 0 && <tr><td colSpan={9} className="py-6 text-center text-stone-500">Nobody matches this search.</td></tr>}
           </tbody>
         </table>
       </div>
 
       <div className="mt-3 flex items-center gap-3 text-sm">
-        {page > 1 && <Link className="link" href={link(page - 1)}>← Anterior</Link>}
-        <span className="text-stone-600">Página {page} de {pages}</span>
-        {page < pages && <Link className="link" href={link(page + 1)}>Siguiente →</Link>}
+        {page > 1 && <Link className="link" href={link(page - 1)}>← Previous</Link>}
+        <span className="text-stone-600">Page {page} of {pages}</span>
+        {page < pages && <Link className="link" href={link(page + 1)}>Next →</Link>}
       </div>
     </div>
   );

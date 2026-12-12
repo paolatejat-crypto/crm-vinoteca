@@ -41,9 +41,9 @@ export function ConsentBadge({ label, ok, reachable }: { label: string; ok: bool
     : ok
       ? "bg-amber-50 text-amber-800 ring-amber-200"
       : "bg-stone-100 text-stone-500 ring-stone-200";
-  const text = reachable ? "sí" : ok ? "sin dato" : "no";
+  const text = reachable ? "yes" : ok ? "no contact data" : "no";
   return (
-    <span className={`inline-block rounded px-2 py-0.5 text-xs ring-1 ${cls}`} title={reachable ? "Se le puede escribir" : ok ? "Consintió pero no tenemos un dato válido" : "No consintió: no entra en ninguna audiencia"}>
+    <span className={`inline-block rounded px-2 py-0.5 text-xs ring-1 ${cls}`} title={reachable ? "Can be contacted" : ok ? "Consented, but we have no valid address" : "No consent: excluded from every audience"}>
       {label}: {text}
     </span>
   );

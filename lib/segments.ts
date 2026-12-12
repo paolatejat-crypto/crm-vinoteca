@@ -1,4 +1,6 @@
-// Un segmento es una REGLA. Esto es lo que se guarda (como JSON), nunca la lista de personas.
+import { STYLE_LABEL } from "@/lib/format";
+
+// A segment is a RULE. This is what gets saved (as JSON), never the list of people.
 export type SegmentDefinition = {
   channel: "email" | "whatsapp";
   lifecycle?: string[];
@@ -17,7 +19,7 @@ export type SegmentDefinition = {
 
 export const STYLES = ["tinto", "blanco", "espumoso", "rosado", "generoso"];
 
-// Limpia lo que llega del formulario: sólo claves conocidas, números válidos, sin vacíos.
+// Clean what comes from the form: known keys only, valid numbers, no empty values.
 export function cleanDefinition(input: Record<string, unknown>): SegmentDefinition {
   const out: SegmentDefinition = { channel: input.channel === "whatsapp" ? "whatsapp" : "email" };
   const nums = [
@@ -42,27 +44,27 @@ export function cleanDefinition(input: Record<string, unknown>): SegmentDefiniti
   return out;
 }
 
-// La regla en palabras, para enseñarla en pantalla.
+// The rule in words, to show on screen.
 export function describe(d: SegmentDefinition): string[] {
   const s: string[] = [];
-  const stage: Record<string, string> = { prospect: "prospect", customer: "cliente", repeat: "repetidor", lapsed: "inactivo" };
-  const src: Record<string, string> = { online_orders: "tienda online", store_tickets: "tienda física", tasting_signups: "catas" };
-  if (d.lifecycle?.length) s.push(`Etapa: ${d.lifecycle.map((x) => stage[x]).join(" o ")}`);
-  if (d.min_purchases != null) s.push(`Al menos ${d.min_purchases} compras`);
-  if (d.max_purchases != null) s.push(`Como mucho ${d.max_purchases} compras`);
-  if (d.min_total_value != null) s.push(`Gasto total ≥ ${d.min_total_value} €`);
-  if (d.min_recency_days != null) s.push(`Última compra hace ≥ ${d.min_recency_days} días`);
-  if (d.max_recency_days != null) s.push(`Última compra hace ≤ ${d.max_recency_days} días`);
-  if (d.min_days_since_first != null) s.push(`Primera compra hace ≥ ${d.min_days_since_first} días`);
-  if (d.max_days_since_first != null) s.push(`Primera compra hace ≤ ${d.max_days_since_first} días`);
-  if (d.top_value_decile) s.push("En el 10 % de clientes que más gasta");
-  if (d.preferred_style) s.push(`Estilo preferido: ${d.preferred_style}`);
-  if (d.has_source) s.push(`Aparece en: ${src[d.has_source]}`);
-  if (d.lacks_source) s.push(`No aparece en: ${src[d.lacks_source]}`);
+  const stage: Record<string, string> = { prospect: "prospect", customer: "customer", repeat: "repeat", lapsed: "lapsed" };
+  const src: Record<string, string> = { online_orders: "online shop", store_tickets: "physical store", tasting_signups: "tastings" };
+  if (d.lifecycle?.length) s.push(`Stage: ${d.lifecycle.map((x) => stage[x]).join(" or ")}`);
+  if (d.min_purchases != null) s.push(`At least ${d.min_purchases} purchase${d.min_purchases === 1 ? "" : "s"}`);
+  if (d.max_purchases != null) s.push(`At most ${d.max_purchases} purchase${d.max_purchases === 1 ? "" : "s"}`);
+  if (d.min_total_value != null) s.push(`Total spend ≥ €${d.min_total_value}`);
+  if (d.min_recency_days != null) s.push(`Last purchase ≥ ${d.min_recency_days} days ago`);
+  if (d.max_recency_days != null) s.push(`Last purchase ≤ ${d.max_recency_days} days ago`);
+  if (d.min_days_since_first != null) s.push(`First purchase ≥ ${d.min_days_since_first} days ago`);
+  if (d.max_days_since_first != null) s.push(`First purchase ≤ ${d.max_days_since_first} days ago`);
+  if (d.top_value_decile) s.push("In the top 10% of customers by spend");
+  if (d.preferred_style) s.push(`Preferred style: ${STYLE_LABEL[d.preferred_style] ?? d.preferred_style}`);
+  if (d.has_source) s.push(`Appears in: ${src[d.has_source]}`);
+  if (d.lacks_source) s.push(`Does not appear in: ${src[d.lacks_source]}`);
   s.push(
     d.channel === "whatsapp"
-      ? "Siempre: con móvil válido y consentimiento de WhatsApp (regla fija)"
-      : "Siempre: con email válido y consentimiento de email (regla fija)",
+      ? "Always: valid mobile and WhatsApp consent (fixed rule)"
+      : "Always: valid email and email consent (fixed rule)",
   );
   return s;
 }

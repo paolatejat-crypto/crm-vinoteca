@@ -1,14 +1,14 @@
 -- =====================================================================================
---  CRM Vinoteca Lumbre · esquema completo
---  Ejecutar entero en Supabase → SQL Editor (se puede ejecutar varias veces: borra y
---  vuelve a crear todo). Después: seed.sql (datos) y  select * from run_resolution();
+--  CRM Vinoteca Lumbre · full schema
+--  Run all of it in Supabase → SQL Editor (safe to run several times: it drops and
+--  recreates everything). Then: seed.sql (data) and  select * from run_resolution();
 --
---  Tres tipos de tabla:
---   1. La persona ............ contact
---   2. Lo que pasa ........... interaction
---   3. Las fuentes en bruto .. source_online_orders, source_store_tickets,
---                              source_tasting_signups  + contact_source_link (quién es quién y por qué)
---  Más: identity_review (cola de revisión) y segment (segmentos guardados como reglas).
+--  Three kinds of table:
+--   1. The person ............ contact
+--   2. The things that happen . interaction
+--   3. The raw sources ....... source_online_orders, source_store_tickets,
+--                              source_tasting_signups  + contact_source_link (who is who, and why)
+--  Plus: identity_review (review queue) and segment (segments saved as rules).
 -- =====================================================================================
 
 drop view if exists v_resolution_counts, v_suspect_shared_email, contact_profile, v_contact_phone, v_source_rows cascade;
@@ -18,8 +18,8 @@ drop table if exists segment, identity_review, interaction, contact_source_link,
   source_online_orders, source_store_tickets, source_tasting_signups cascade;
 
 -- -------------------------------------------------------------------------------------
--- 3. FUENTES EN BRUTO: tal y como llegaron. Todo es texto; nunca se limpian aquí.
---    raw_id es nuestro número de fila (la fuente puede repetir su propio id).
+-- 3. RAW SOURCES: exactly as they arrived. Everything is text; nothing is cleaned here.
+--    raw_id is our own row number (a source can repeat its own id).
 -- -------------------------------------------------------------------------------------
 create table source_online_orders (
   raw_id           bigserial primary key,
@@ -60,23 +60,23 @@ create table source_tasting_signups (
 );
 
 -- -------------------------------------------------------------------------------------
--- 1. LA PERSONA. contact_id lo crea el CRM, no pertenece a ninguna fuente y no cambia nunca.
---    El email es un atributo para encontrar a alguien, no su clave.
+-- 1. THE PERSON. contact_id is minted by the CRM, belongs to no source and never changes.
+--    Email is an attribute used to find someone, not their key.
 -- -------------------------------------------------------------------------------------
 create table contact (
   contact_id              bigserial primary key,
-  email_norm              text unique,            -- email principal, normalizado
-  phone_norm              text,                   -- móvil normalizado (+34XXXXXXXXX)
-  display_name            text,                   -- nombre tal y como se muestra
-  name_norm               text,                   -- nombre para comparar (minúsculas, sin tildes)
+  email_norm              text unique,            -- primary email, normalised
+  phone_norm              text,                   -- normalised mobile (+34XXXXXXXXX)
+  display_name            text,                   -- name as displayed
+  name_norm               text,                   -- name for comparison (lowercase, no accents)
   city                    text,
   consent_email           boolean not null default false,
   consent_email_date      date,
-  consent_email_source    text,                   -- de qué fila sale el consentimiento
+  consent_email_source    text,                   -- which row the consent comes from
   consent_whatsapp        boolean not null default false,
   consent_whatsapp_date   date,
   consent_whatsapp_source text,
-  merged_into             bigint references contact(contact_id),  -- si está "muerto", apunta al superviviente
+  merged_into             bigint references contact(contact_id),  -- if "dead", points to the survivor
   merged_at               timestamptz,
   created_at              timestamptz not null default now()
 );
@@ -84,27 +84,27 @@ create index on contact (phone_norm);
 create index on contact (name_norm, city);
 create index on contact (merged_into);
 
--- Tabla de enlace: qué fila de qué fuente se convirtió en qué persona, y con qué regla.
--- Cada fila de fuente tiene exactamente una fila aquí (contact_id null = no se pudo resolver).
+-- Link table: which row of which source became which person, and by which rule.
+-- Every source row has exactly one row here (contact_id null = could not be resolved).
 create table contact_source_link (
   link_id              bigserial primary key,
   contact_id           bigint references contact(contact_id),
   source_name          text not null,
-  source_row_id        bigint not null,           -- raw_id de la tabla fuente
-  source_natural_id    text,                      -- id que usa la fuente (WEB-..., T-..., C-...)
+  source_row_id        bigint not null,           -- raw_id in the source table
+  source_natural_id    text,                      -- the source's own id (WEB-..., T-..., C-...)
   match_method         text not null check (match_method in
                          ('new_contact','email_exact','phone_exact','phone_diff_email',
                           'review_queue','duplicate_row','unresolved')),
   match_pass           int  not null,
   match_score          numeric(3,2),
   flagged              boolean not null default false,
-  original_contact_id  bigint references contact(contact_id), -- si una fusión lo movió, de dónde venía
+  original_contact_id  bigint references contact(contact_id), -- if a merge moved it, where it came from
   resolved_at          timestamptz not null default now(),
   unique (source_name, source_row_id)
 );
 create index on contact_source_link (contact_id);
 
--- Pasada 4: coincidencias débiles (nombre + ciudad). NO se fusionan: se revisan a mano.
+-- Pass 4: weak matches (name + city). NOT merged: reviewed by hand.
 create table identity_review (
   review_id             bigserial primary key,
   source_name           text not null,
@@ -118,7 +118,7 @@ create table identity_review (
 );
 
 -- -------------------------------------------------------------------------------------
--- 2. LO QUE PASA: muchas filas por persona, cada una con fecha. Compras, catas.
+-- 2. THE THINGS THAT HAPPEN: many rows per person, each with a date. Purchases, tastings.
 -- -------------------------------------------------------------------------------------
 create table interaction (
   interaction_id  bigserial primary key,
@@ -127,8 +127,8 @@ create table interaction (
   type            text not null check (type in ('online_order','store_purchase','tasting_signup')),
   is_purchase     boolean not null,
   amount_eur      numeric(10,2),
-  channel         text not null,      -- web, tienda, cata
-  detail          text,               -- producto o nombre de la cata
+  channel         text not null,      -- web, tienda (store), cata (tasting)
+  detail          text,               -- product or tasting name
   wine_style      text,
   source_name     text not null,
   source_row_id   bigint not null,
@@ -136,7 +136,7 @@ create table interaction (
 );
 create index on interaction (contact_id, occurred_at desc);
 
--- Segmentos: se guarda la REGLA (JSON), nunca la lista de personas.
+-- Segments: the RULE (JSON) is saved, never the list of people.
 create table segment (
   segment_id   bigserial primary key,
   name         text not null,
@@ -147,18 +147,18 @@ create table segment (
 );
 
 -- =====================================================================================
---  NORMALIZACIÓN: funciones puras. Si un valor no se puede leer devuelven NULL; nunca adivinan.
+--  NORMALISATION: pure functions. If a value cannot be read they return NULL; they never guess.
 -- =====================================================================================
 
--- Email: quitar espacios y pasar a minúsculas. NO quitamos puntos ni "+etiquetas" de Gmail:
--- serían suposiciones sobre el proveedor de cada uno.
+-- Email: trim and lowercase. We do NOT strip Gmail dots or "+tags":
+-- that would be an assumption about each person's provider.
 create function norm_email(raw text) returns text language sql immutable as $$
   select case when e ~ '^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$' then e end
   from (select lower(btrim(raw)) as e) x
 $$;
 
--- Móvil español: quitar todo lo que no sea dígito, aceptar 34/0034 delante, exigir 9 dígitos
--- que empiecen por 6 o 7. Resultado siempre en un solo formato: +34XXXXXXXXX.
+-- Spanish mobile: strip every non-digit, accept a 34/0034 prefix, require 9 digits
+-- starting with 6 or 7. Always output one format: +34XXXXXXXXX.
 create function norm_phone(raw text) returns text language sql immutable as $$
   select case
     when d ~ '^[67][0-9]{8}$'       then '+34' || d
@@ -168,8 +168,8 @@ create function norm_phone(raw text) returns text language sql immutable as $$
   from (select regexp_replace(coalesce(raw, ''), '[^0-9]', '', 'g') as d) x
 $$;
 
--- Nombre: sólo para comparar. Minúsculas, sin tildes, espacios colapsados.
--- Si contiene dígitos (p.ej. un teléfono escrito en el campo nombre) no es un nombre: NULL.
+-- Name: for comparison only. Lowercase, accents removed, spaces collapsed.
+-- If it contains digits (e.g. a phone typed into the name field) it is not a name: NULL.
 create function norm_name(raw text) returns text language sql immutable as $$
   select case when n = '' or n ~ '[0-9]' then null else n end
   from (select btrim(regexp_replace(
@@ -177,13 +177,13 @@ create function norm_name(raw text) returns text language sql immutable as $$
                '\s+', ' ', 'g')) as n) x
 $$;
 
--- Fecha: acepta dd/mm/yyyy o yyyy-mm-dd. Cualquier otra cosa (o una fecha imposible) = NULL.
+-- Date: accepts dd/mm/yyyy or yyyy-mm-dd. Anything else (or an impossible date) = NULL.
 create function parse_date(raw text) returns date language plpgsql immutable as $$
 declare s text := btrim(coalesce(raw, ''));
 begin
   if s ~ '^\d{4}-\d{2}-\d{2}$' then return to_date(s, 'YYYY-MM-DD')::date; end if;
   if s ~ '^\d{2}/\d{2}/\d{4}$' then
-    -- to_date es permisivo (32/01 -> 01/02); comprobamos que la fecha vuelve igual
+    -- to_date is lenient (32/01 -> 01/02); check the date round-trips unchanged
     if to_char(to_date(s, 'DD/MM/YYYY'), 'DD/MM/YYYY') = s then return to_date(s, 'DD/MM/YYYY'); end if;
   end if;
   return null;
@@ -195,15 +195,15 @@ create function parse_amount(raw text) returns numeric language sql immutable as
   select case when btrim(raw) ~ '^\d+(\.\d{1,2})?$' then btrim(raw)::numeric end
 $$;
 
--- Fecha de referencia del CRM: la última fecha con actividad en los datos.
--- Así los números (recencia, "inactivos") son reproducibles aunque pase el tiempo.
+-- CRM reference date: the last date with activity in the data.
+-- This keeps the numbers (recency, "lapsed") reproducible as time passes.
 create function crm_as_of() returns date language sql stable as $$
   select coalesce(max(occurred_at), current_date) from interaction
 $$;
 
 -- =====================================================================================
---  VISTA DE TRABAJO: todas las filas de las tres fuentes, con sus valores normalizados.
---  (La normalización se hace "de camino" al registro único; la fuente no se toca.)
+--  WORKING VIEW: every row of the three sources, with its normalised values.
+--  (Normalisation happens "on the way" into the golden record; the source is never touched.)
 -- =====================================================================================
 create view v_source_rows as
   select 'online_orders'::text as source_name, raw_id as source_row_id, order_id as natural_id,
@@ -234,7 +234,7 @@ create view v_source_rows as
          md5(concat_ws('|', signup_id, full_name, mobile, city, tasting, signed_up_on, whatsapp_ok))
   from source_tasting_signups;
 
--- Todos los teléfonos conocidos de cada persona viva (de cualquiera de sus filas)
+-- Every known phone of each live person (from any of their rows)
 create view v_contact_phone as
   select distinct coalesce(c.merged_into, c.contact_id) as contact_id, r.phone_norm
   from contact_source_link l
@@ -243,13 +243,13 @@ create view v_contact_phone as
   where r.phone_norm is not null;
 
 -- =====================================================================================
---  RESOLUCIÓN DE IDENTIDAD · 5 pasadas, de la señal más fuerte a la más débil.
---  Sólo procesa filas que aún no tienen enlace: ejecutarla dos veces no duplica nada.
+--  IDENTITY RESOLUTION · 5 passes, strongest signal first.
+--  Only processes rows that have no link yet: running it twice duplicates nothing.
 -- =====================================================================================
--- Atributos y consentimiento de cada persona viva, recalculados desde sus filas de origen.
+-- Attributes and consent of each live person, recomputed from their source rows.
 create function refresh_contact_attributes() returns void language plpgsql as $$
 begin
-  -- Atributos de la persona viva: el dato más reciente de sus fuentes gana.
+  -- Attributes of the live person: the most recent value from their sources wins.
   update contact c set
     phone_norm   = coalesce((select r.phone_norm from contact_source_link l join v_source_rows r using (source_name, source_row_id)
                               where l.contact_id = c.contact_id and r.phone_norm is not null order by r.occurred_at desc nulls last limit 1), c.phone_norm),
@@ -261,7 +261,7 @@ begin
                               where l.contact_id = c.contact_id and r.city is not null order by r.occurred_at desc nulls last limit 1), c.city)
   where c.merged_into is null;
 
-  -- Consentimiento: la última respuesta registrada en cada canal manda (y se guarda de dónde sale).
+  -- Consent: the latest recorded answer on each channel wins (and we store where it came from).
   update contact c set
     consent_email = coalesce(x.consent_email, false), consent_email_date = x.occurred_at, consent_email_source = x.src
   from contact c2
@@ -289,14 +289,14 @@ declare
   new_id bigint;
 begin
   drop table if exists pending, dup;
-  -- Trabajamos sobre las filas pendientes (sin enlace), ya normalizadas.
+  -- Work on the pending rows (no link yet), already normalised.
   create temp table pending on commit drop as
     select r.* from v_source_rows r
     where not exists (select 1 from contact_source_link l
                       where l.source_name = r.source_name and l.source_row_id = r.source_row_id);
 
-  -- Pasada 0 · Duplicados exactos: misma fuente, mismo contenido que otra fila anterior.
-  -- Se enlazan después a la misma persona que la original, pero no crean interacción.
+  -- Pass 0 · Exact duplicates: same source, same content as an earlier row.
+  -- Later linked to the same person as the original, but they create no interaction.
   create temp table dup on commit drop as
     select p.source_name, p.source_row_id, p.natural_id,
            (select min(o.source_row_id) from v_source_rows o
@@ -306,13 +306,13 @@ begin
   delete from dup where original_row_id is null;
   delete from pending p using dup d where d.source_name = p.source_name and d.source_row_id = p.source_row_id;
 
-  -- Pasada 1 · Email normalizado exacto. Confianza alta: se une automáticamente.
-  -- a) el email ya pertenece a alguien
+  -- Pass 1 · Exact normalised email. High confidence: merged automatically.
+  -- a) the email already belongs to someone
   insert into contact_source_link (contact_id, source_name, source_row_id, source_natural_id, match_method, match_pass, match_score)
   select coalesce(c.merged_into, c.contact_id), p.source_name, p.source_row_id, p.natural_id, 'email_exact', 1, 1.00
   from pending p join contact c on c.email_norm = p.email_norm
   where p.email_norm is not null;
-  -- b) email nuevo: el CRM crea un contact_id (con la primera fila, por fecha) y une el resto
+  -- b) new email: the CRM mints a contact_id (with the first row by date) and joins the rest
   for rec in
     select p.email_norm from pending p
     where p.email_norm is not null
@@ -329,8 +329,8 @@ begin
   end loop;
   delete from pending p using contact_source_link l where l.source_name = p.source_name and l.source_row_id = p.source_row_id;
 
-  -- Pasada 2 · Sin email, teléfono normalizado exacto. Confianza alta: se une.
-  -- Si el teléfono lo tienen varias personas vivas, va a la más antigua (la que sobrevivirá en la pasada 3).
+  -- Pass 2 · No email, exact normalised mobile. High confidence: merged.
+  -- If several live people share the phone, it goes to the oldest (the one that survives pass 3).
   insert into contact_source_link (contact_id, source_name, source_row_id, source_natural_id, match_method, match_pass, match_score)
   select (select min(cp.contact_id) from v_contact_phone cp where cp.phone_norm = p.phone_norm),
          p.source_name, p.source_row_id, p.natural_id, 'phone_exact', 2, 1.00
@@ -339,8 +339,8 @@ begin
     and exists (select 1 from v_contact_phone cp where cp.phone_norm = p.phone_norm);
   delete from pending p using contact_source_link l where l.source_name = p.source_name and l.source_row_id = p.source_row_id;
 
-  -- Pasada 3 · Mismo teléfono, emails distintos. Confianza media: se fusiona y se marca.
-  -- Sobrevive el contact_id más antiguo; el otro queda vivo en la tabla apuntando al superviviente.
+  -- Pass 3 · Same mobile, different emails. Medium confidence: merged and flagged.
+  -- The oldest contact_id survives; the other stays in the table pointing at the survivor.
   for rec in
     select cp.phone_norm, min(cp.contact_id) as survivor, array_agg(cp.contact_id) as ids
     from v_contact_phone cp group by cp.phone_norm having count(distinct cp.contact_id) > 1
@@ -354,14 +354,14 @@ begin
     update identity_review set candidate_contact_id = rec.survivor where candidate_contact_id = any(rec.ids) and candidate_contact_id <> rec.survivor;
     update contact set merged_into = rec.survivor, merged_at = now()
      where contact_id = any(rec.ids) and contact_id <> rec.survivor;
-    -- si alguien ya apuntaba a un muerto, que apunte directamente al superviviente
+    -- anyone already pointing at a dead id now points straight at the survivor
     update contact set merged_into = rec.survivor where merged_into = any(rec.ids) and merged_into <> rec.survivor;
   end loop;
 
-  perform refresh_contact_attributes();   -- para que la pasada 4 pueda comparar nombres y ciudades
+  perform refresh_contact_attributes();   -- so pass 4 can compare names and cities
 
-  -- Pasada 4 · Mismo nombre normalizado + misma ciudad, sin email ni teléfono en común.
-  -- Confianza baja: NO se fusiona. Se crea su propio contacto y va a la cola de revisión.
+  -- Pass 4 · Same normalised name + same city, no email or mobile in common.
+  -- Low confidence: NOT merged. It gets its own contact and goes to the review queue.
   for rec in
     select p.*, (select min(c.contact_id) from contact c
                   where c.merged_into is null and c.name_norm = p.name_norm and c.city = p.city) as candidate
@@ -370,7 +370,7 @@ begin
     order by p.occurred_at, p.source_row_id
   loop
     continue when rec.candidate is null;
-    -- si otra fila del mismo móvil ya creó contacto en esta pasada, se une a él
+    -- if another row with the same mobile already created a contact in this pass, join it
     if exists (select 1 from contact_source_link l where l.source_name = rec.source_name and l.source_row_id = rec.source_row_id) then
       continue;
     end if;
@@ -379,7 +379,7 @@ begin
     values (new_id, rec.source_name, rec.source_row_id, rec.natural_id, 'review_queue', 4, 0.50);
     insert into identity_review (source_name, source_row_id, new_contact_id, candidate_contact_id, reason)
     values (rec.source_name, rec.source_row_id, new_id, rec.candidate,
-            'Mismo nombre y ciudad (' || rec.name_norm || ', ' || rec.city || '), sin email ni teléfono en común');
+            'Same name and city (' || rec.name_norm || ', ' || rec.city || '), no email or mobile in common');
     if rec.phone_norm is not null then
       insert into contact_source_link (contact_id, source_name, source_row_id, source_natural_id, match_method, match_pass, match_score)
       select new_id, p.source_name, p.source_row_id, p.natural_id, 'phone_exact', 2, 1.00
@@ -389,7 +389,7 @@ begin
   end loop;
   delete from pending p using contact_source_link l where l.source_name = p.source_name and l.source_row_id = p.source_row_id;
 
-  -- Pasada 5 · Nada coincide: es una persona nueva. Las filas con el mismo móvil son la misma.
+  -- Pass 5 · Nothing matches: a new person. Rows sharing a mobile are the same person.
   for rec in
     select coalesce(p.phone_norm, p.source_name || ':' || p.source_row_id) as k
     from pending p
@@ -406,9 +406,9 @@ begin
   end loop;
   delete from pending p using contact_source_link l where l.source_name = p.source_name and l.source_row_id = p.source_row_id;
 
-  -- Pasada 4 (segunda vuelta) · Una fila sólo con nombre y ciudad puede haber creado persona nueva
-  -- en la pasada 5 a la vez que su "gemela" con teléfono. Si ahora hay otra persona viva con el
-  -- mismo nombre y ciudad, se marca para revisión. Tampoco aquí se fusiona nada.
+  -- Pass 4 (second round) · A row with only name and city may have created a new person
+  -- in pass 5 at the same time as its "twin" with a phone. If another live person now has the
+  -- same name and city, it is queued for review. Nothing is merged here either.
   perform refresh_contact_attributes();
   for rec in
     select l.link_id, l.contact_id, l.source_name, l.source_row_id, r.name_norm, r.city,
@@ -425,19 +425,19 @@ begin
     update contact_source_link set match_method = 'review_queue', match_pass = 4, match_score = 0.50 where link_id = rec.link_id;
     insert into identity_review (source_name, source_row_id, new_contact_id, candidate_contact_id, reason)
     values (rec.source_name, rec.source_row_id, rec.contact_id, rec.candidate,
-            'Mismo nombre y ciudad (' || rec.name_norm || ', ' || rec.city || '), sin email ni teléfono en común');
+            'Same name and city (' || rec.name_norm || ', ' || rec.city || '), no email or mobile in common');
   end loop;
 
-  -- Lo que queda no tiene ningún identificador (ticket anónimo, teléfono escrito en el nombre…)
+  -- What is left has no identifier at all (anonymous receipt, phone typed into the name…)
   insert into contact_source_link (contact_id, source_name, source_row_id, source_natural_id, match_method, match_pass, match_score)
   select null, p.source_name, p.source_row_id, p.natural_id, 'unresolved', 5, null from pending p;
 
-  -- Duplicados exactos: a la misma persona que su fila original
+  -- Exact duplicates: to the same person as their original row
   insert into contact_source_link (contact_id, source_name, source_row_id, source_natural_id, match_method, match_pass, match_score)
   select l.contact_id, d.source_name, d.source_row_id, d.natural_id, 'duplicate_row', 0, 1.00
   from dup d join contact_source_link l on l.source_name = d.source_name and l.source_row_id = d.original_row_id;
 
-  -- Interacciones: una por fila enlazada (los duplicados no cuentan dos veces)
+  -- Interactions: one per linked row (duplicates are not counted twice)
   insert into interaction (contact_id, occurred_at, type, is_purchase, amount_eur, channel, detail, wine_style, source_name, source_row_id)
   select coalesce(c.merged_into, c.contact_id), r.occurred_at, r.itype, r.is_purchase, r.amount_eur, r.channel, r.detail, r.wine_style,
          r.source_name, r.source_row_id
@@ -452,13 +452,13 @@ begin
   return query select l.match_method, count(*) from contact_source_link l group by l.match_method order by 2 desc;
 end $$;
 
--- Para depurar: borra toda la resolución (no las fuentes) y deja que run_resolution() empiece de cero.
+-- For debugging: wipes the whole resolution (not the sources) so run_resolution() starts from scratch.
 create function reset_resolution() returns void language sql as $$
   truncate identity_review, interaction, contact_source_link, contact restart identity cascade;
 $$;
 
 -- =====================================================================================
---  ATRIBUTOS DERIVADOS: calculados de los datos, nunca escritos a mano.
+--  DERIVED ATTRIBUTES: computed from the data, never typed in by hand.
 -- =====================================================================================
 create view contact_profile as
 with m as (
@@ -484,22 +484,22 @@ select c.contact_id, c.display_name, c.email_norm, c.phone_norm, c.city,
   crm_as_of() - m.last_purchase_at   as recency_days,
   crm_as_of() - m.first_purchase_at  as days_since_first_purchase,
   case
-    when m.purchases = 0                          then 'prospect'   -- ha venido a una cata, nunca ha comprado
-    when crm_as_of() - m.last_purchase_at > 270   then 'lapsed'     -- más de 9 meses sin comprar
-    when m.purchases >= 2                         then 'repeat'     -- ha repetido
-    else 'customer'                                                 -- una compra, reciente
+    when m.purchases = 0                          then 'prospect'   -- came to a tasting, never bought
+    when crm_as_of() - m.last_purchase_at > 270   then 'lapsed'     -- more than 9 months without buying
+    when m.purchases >= 2                         then 'repeat'     -- bought again
+    else 'customer'                                                 -- one recent purchase
   end as lifecycle_stage,
   case when m.purchases > 0 then ntile(10) over (partition by (m.purchases > 0) order by m.total_value) end as value_decile,
   (c.email_norm is not null and c.consent_email)        as email_reachable,
   (c.phone_norm is not null and c.consent_whatsapp)     as whatsapp_reachable
 from contact c join m using (contact_id);
 
--- Cuántas filas resolvió cada pasada
+-- How many rows each pass resolved
 create view v_resolution_counts as
   select match_pass, match_method, count(*) as source_rows
   from contact_source_link group by match_pass, match_method;
 
--- Emails que reúnen nombres de pila distintos: probable email familiar compartido
+-- Emails that gather different first names: probably a shared family email
 create view v_suspect_shared_email as
   select c.contact_id, c.email_norm, array_agg(distinct split_part(r.name_norm, ' ', 1)) as first_names
   from contact c
@@ -510,16 +510,16 @@ create view v_suspect_shared_email as
   having count(distinct split_part(r.name_norm, ' ', 1)) > 1;
 
 -- =====================================================================================
---  SEGMENTOS: la regla (JSON) se ejecuta cada vez. El consentimiento NO es un filtro opcional:
---  va fijo al final de la consulta, según el canal. Nadie puede incluir a quien no consintió.
---  Criterios admitidos (todos opcionales salvo channel):
+--  SEGMENTS: the rule (JSON) runs every time. Consent is NOT an optional filter:
+--  it is fixed at the bottom of the query, per channel. Nobody can include someone who did not consent.
+--  Supported criteria (all optional except channel):
 --   channel: "email" | "whatsapp"
 --   lifecycle: ["prospect","customer","repeat","lapsed"]
 --   min_purchases, max_purchases, min_total_value
---   min_recency_days, max_recency_days            (días desde la última compra)
---   min_days_since_first, max_days_since_first    (días desde la primera compra)
---   top_value_decile: true                        (el 10% que más gasta)
---   preferred_style: "tinto" | "blanco" | ...
+--   min_recency_days, max_recency_days            (days since last purchase)
+--   min_days_since_first, max_days_since_first    (days since first purchase)
+--   top_value_decile: true                        (top 10% by spend)
+--   preferred_style: "tinto" | "blanco" | ...   (styles are stored as the sources write them)
 --   has_source / lacks_source: "online_orders" | "store_tickets" | "tasting_signups"
 -- =====================================================================================
 create function segment_members(def jsonb)
@@ -538,7 +538,7 @@ returns setof contact_profile language sql stable as $$
     and (def->>'preferred_style' is null or p.preferred_style = def->>'preferred_style')
     and (def->>'has_source' is null or (def->>'has_source') = any(p.sources))
     and (def->>'lacks_source' is null or not ((def->>'lacks_source') = any(p.sources)))
-    -- ---- regla fija de consentimiento y alcanzabilidad: siempre, para cualquier segmento ----
+    -- ---- fixed consent and reachability rule: always, for every segment ----
     and case coalesce(def->>'channel', 'email')
           when 'whatsapp' then p.whatsapp_reachable
           else p.email_reachable
@@ -551,7 +551,7 @@ create function segment_count(def jsonb) returns bigint language sql stable as $
 $$;
 
 -- =====================================================================================
---  CALIDAD DE DATOS: los seis números, cada uno con su denominador.
+--  DATA QUALITY: the six numbers, each with its denominator.
 -- =====================================================================================
 create function data_quality() returns jsonb language sql stable as $$
   with p as (select * from contact_profile),
@@ -576,8 +576,8 @@ create function data_quality() returns jsonb language sql stable as $$
 $$;
 
 -- =====================================================================================
---  PERMISOS. La app sólo habla con la base de datos desde el servidor, con la clave secreta
---  (service_role). Activamos RLS sin políticas: la clave pública (anon) no puede leer nada.
+--  PERMISSIONS. The app only talks to the database from the server, with the secret key
+--  (service_role). RLS is on with no policies: the public (anon) key can read nothing.
 -- =====================================================================================
 alter table source_online_orders   enable row level security;
 alter table source_store_tickets   enable row level security;
@@ -595,7 +595,7 @@ do $$ begin
     grant all on all sequences in schema public to service_role;
     grant execute on all functions in schema public to service_role;
   end if;
-  -- La clave pública no debe leer nada (ni siquiera las vistas, que no respetan RLS).
+  -- The public key must read nothing (not even views, which do not respect RLS).
   if exists (select 1 from pg_roles where rolname = 'anon') then
     revoke all on all tables in schema public from anon;
     revoke execute on all functions in schema public from anon, public;
@@ -607,9 +607,9 @@ do $$ begin
 end $$;
 
 
--- ============================ DATOS ============================
--- Generado por scripts/build_seed.py a partir de /data/*.csv. No editar a mano.
--- Carga las filas tal y como llegaron (texto sin limpiar).
+-- ============================ DATA ============================
+-- Generated by scripts/build_seed.py from /data/*.csv. Do not edit by hand.
+-- Loads the rows exactly as they arrived (uncleaned text).
 
 truncate source_online_orders restart identity cascade;
 insert into source_online_orders (order_id, customer_name, email, phone, ordered_at, product, wine_style, amount_eur, shipping_city, newsletter_optin) values
@@ -1243,7 +1243,7 @@ insert into source_online_orders (order_id, customer_name, email, phone, ordered
 ('WEB-10186', 'Laura Molina Castillo', 'laura.molina@example.com', '686-718-421', '2025-11-16', 'Toro roble x1', 'tinto', '17.90', 'Alcobendas', 'si'),
 ('WEB-10105', 'marta muñoz lópez', '  marta.munoz@example.org ', '0034681424783', '2024-12-30', 'Txakoli x1', 'blanco', '16.90', 'Leganés', 'si'),
 ('WEB-10104', 'Raquel Navarro Blanco', 'raquel.navarro@correo.example.com', '609 23 43 48', '2024-06-30', 'Fino de Jerez x2', 'generoso', '24.90', 'Pozuelo', 'no');
--- source_online_orders: 627 filas
+-- source_online_orders: 627 rows
 
 truncate source_store_tickets restart identity cascade;
 insert into source_store_tickets (ticket_id, sold_at, customer_email, product, wine_style, amount_eur) values
@@ -1790,7 +1790,7 @@ insert into source_store_tickets (ticket_id, sold_at, customer_email, product, w
 ('T-50040', '24/02/2024', 'ADRIAN.CASTRO@CORREO.EXAMPLE.COM', 'Amontillado x3', 'generoso', '63.00'),
 ('T-50460', '10/12/2025', 'PAULA.GOMEZ@CORREO.EXAMPLE.COM', 'Rosado de Navarra x2', 'rosado', '18.00'),
 ('T-50246', '26/07/2024', 'ALBA.CANO@CORREO.EXAMPLE.COM', 'Albariño x3', 'blanco', '42.00');
--- source_store_tickets: 541 filas
+-- source_store_tickets: 541 rows
 
 truncate source_tasting_signups restart identity cascade;
 insert into source_tasting_signups (signup_id, full_name, mobile, city, tasting, signed_up_on, whatsapp_ok) values
@@ -1989,24 +1989,24 @@ insert into source_tasting_signups (signup_id, full_name, mobile, city, tasting,
 ('C-0168', 'PABLO VÁZQUEZ NAVARRO', '625-513-978', 'Leganés', 'Cata de Riberas', '05/07/2024', 'N'),
 ('C-0177', 'LUCÍA LÓPEZ SANTOS', '(624) 316 178', 'Alcobendas', 'Maridaje con quesos', '19/08/2025', 'N'),
 ('C-0080', 'Martín Moreno Méndez', '667-506-912', 'Madrid', 'Cata de blancos atlánticos', '13/03/2024', 'S');
--- source_tasting_signups: 195 filas
+-- source_tasting_signups: 195 rows
 
--- Segmentos de partida (del menú de activación del brief). Se guarda la regla, no la lista.
+-- Starter segments (from the activation menu in the brief). The rule is saved, not the list.
 truncate segment restart identity;
 insert into segment (name, description, definition) values
-('Segunda compra (onboarding)',
- 'Compraron una vez hace entre 30 y 90 días y no han repetido. La segunda compra es donde empieza la relación.',
+('Second purchase (onboarding)',
+ 'Bought once, 30 to 90 days ago, and have not come back. The second purchase is where the relationship starts.',
  '{"channel":"email","max_purchases":1,"min_days_since_first":30,"max_days_since_first":90}'),
-('Reactivación: inactivos con permiso',
- 'Más de 9 meses sin comprar y con permiso de email. Secuencia de 2 envíos con parada y supresión de quien no abra.',
+('Reactivation: lapsed with consent',
+ 'No purchase in more than 9 months, with email consent. Two-email sequence with a stop, and suppression for anyone who ignores it.',
  '{"channel":"email","lifecycle":["lapsed"]}'),
-('Asistentes a catas que nunca compraron',
- 'Prospects con permiso de WhatsApp. La única audiencia donde un descuento está justificado.',
+('Tasting guests who never bought',
+ 'Prospects with WhatsApp consent. The only audience where a discount is justified.',
  '{"channel":"whatsapp","lifecycle":["prospect"]}'),
-('Top 10 %: acceso anticipado',
- 'El 10 % que más gasta. Sin descuento: acceso anticipado a las catas y a los vinos de añada limitada.',
+('Top 10%: early access',
+ 'The top 10% by spend. No discount: early access to tastings and limited vintages.',
  '{"channel":"email","top_value_decile":true}');
 
 
--- ============================ RESOLUCIÓN ============================
+-- ============================ RESOLUTION ============================
 select * from run_resolution();

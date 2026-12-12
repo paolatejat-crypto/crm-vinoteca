@@ -1,8 +1,8 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-// La app sólo habla con la base de datos desde el servidor, con la clave secreta.
-// Nunca se envía al navegador (no lleva el prefijo NEXT_PUBLIC_).
+// The app only talks to the database from the server, with the secret key.
+// It is never sent to the browser (it has no NEXT_PUBLIC_ prefix).
 let client: SupabaseClient | null = null;
 
 export function db(): SupabaseClient {
@@ -11,14 +11,14 @@ export function db(): SupabaseClient {
   const key = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) {
     throw new Error(
-      "Faltan las variables SUPABASE_URL y SUPABASE_SECRET_KEY (en .env.local o en Vercel → Settings → Environment Variables).",
+      "Missing SUPABASE_URL and SUPABASE_SECRET_KEY (in .env.local or in Vercel → Settings → Environment Variables).",
     );
   }
   client = createClient(url, key, { auth: { persistSession: false } });
   return client;
 }
 
-// Lanza el error de Supabase en vez de devolver datos vacíos en silencio.
+// Throw Supabase errors instead of silently returning empty data.
 export function must<T>(res: { data: T | null; error: { message: string } | null }): T {
   if (res.error) throw new Error(res.error.message);
   return res.data as T;

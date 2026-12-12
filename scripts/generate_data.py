@@ -1,13 +1,13 @@
 """
-Genera los tres CSV de datos INVENTADOS de la vinoteca, con errores puestos a propósito,
-y un fichero de "verdad" (ground truth) que dice qué persona real hay detrás de cada fila
-y cuántos defectos de cada tipo se han inyectado.
+Generates the wine shop's three CSV files of INVENTED data, with defects injected on purpose,
+plus a ground-truth file saying which real person is behind every row and how many defects
+of each kind were injected.
 
-Todo es ficticio: nombres combinados al azar, emails en dominios reservados para ejemplos
-(example.com / example.net / example.org, RFC 2606) y teléfonos aleatorios.
+Everything is fictional: randomly combined names, emails on domains reserved for examples
+(example.com / example.net / example.org, RFC 2606) and random phone numbers.
 
-Uso:  python3 scripts/generate_data.py
-Salida: data/online_orders.csv, data/store_tickets.csv, data/tasting_signups.csv,
+Usage:  python3 scripts/generate_data.py
+Output: data/online_orders.csv, data/store_tickets.csv, data/tasting_signups.csv,
         data/ground_truth.json
 """
 
@@ -23,7 +23,7 @@ rng = random.Random(SEED)
 OUT = Path(__file__).resolve().parent.parent / "data"
 OUT.mkdir(exist_ok=True)
 
-TODAY = date(2026, 12, 10)          # fecha de referencia de los datos
+TODAY = date(2026, 12, 10)          # reference date of the data
 START = date(2024, 1, 8)
 
 FIRST = ["María", "Lucía", "Carmen", "Sofía", "Paula", "Elena", "Marta", "Laura", "Ana", "Julia",
@@ -67,7 +67,7 @@ def make_phone():
 
 
 def messy_phone(p):
-    """Mismo número, escrito de formas distintas."""
+    """Same number, written in different ways."""
     f = rng.choice(["plain", "spaced", "plus", "dashes", "0034", "brackets"])
     if f == "plain":
         return p
@@ -110,7 +110,7 @@ def to_dmy(d):
     return d.strftime("%d/%m/%Y")
 
 
-# ---------------------------------------------------------------- personas reales (ocultas)
+# ---------------------------------------------------------------- real people (hidden)
 N_PEOPLE = 330
 used_emails = set()
 people = []
@@ -137,7 +137,7 @@ for pid in range(1, N_PEOPLE + 1):
 truth = {"seed": SEED, "people_total": N_PEOPLE, "defects": {}, "rows": {}}
 defects = truth["defects"]
 
-# Defecto: 12 personas con DOS emails para el mismo teléfono
+# Defect: 12 people with TWO emails for the same phone
 two_email_people = rng.sample([p for p in people if "online" in p["profile"] or p["profile"] == "all"], 12)
 for p in two_email_people:
     alt = f"{slug(p['first'])}{rng.randint(70, 99)}@{rng.choice(DOMAINS)}"
@@ -145,7 +145,7 @@ for p in two_email_people:
     p["alt_email"] = alt
 defects["people_with_two_emails_same_phone"] = 12
 
-# Defecto: 3 parejas que comparten el email familiar (personas distintas, mismo email)
+# Defect: 3 couples sharing the family email (different people, same email)
 shared_pairs = []
 pool = [p for p in people if p["profile"] in ("online", "online+store") and "alt_email" not in p]
 for a, b in zip(*[iter(rng.sample(pool, 6))] * 2):
@@ -175,7 +175,7 @@ def pick_wine(p):
     return style, name, price
 
 
-# ---------------------------------------------------------------- fuente 1: pedidos online
+# ---------------------------------------------------------------- source 1: online orders
 online = []
 oid = 10001
 for p in people:
@@ -193,7 +193,7 @@ for p in people:
             product=f"{name} x{bottles}", wine_style=style, amount_eur=f"{price * bottles + 4.9:.2f}",
             shipping_city=p["city"], newsletter_optin="si" if p["optin"] else "no", _pid=p["pid"]))
         oid += 1
-# asegurar que cada persona con dos emails usa los dos al menos una vez
+# make sure everyone with two emails uses both at least once
 for p in two_email_people:
     rows = [r for r in online if r["_pid"] == p["pid"]]
     emails = {r["email"].strip().lower() for r in rows}
@@ -204,19 +204,19 @@ for p in two_email_people:
         r["ordered_at"] = rand_date(START, TODAY - timedelta(days=5)).isoformat() if p["rhythm"] != "new" else r["ordered_at"]
         online.append(r)
 
-# Defecto: 10 pedidos de invitado sin email (sí con teléfono)
+# Defect: 10 guest orders without email (but with a phone)
 guest = rng.sample([r for r in online if r["_pid"] not in {x["pid"] for x in two_email_people}], 10)
 for r in guest:
     r["email"] = ""
 defects["online_orders_without_email"] = 10
 
-# Defecto: 4 emails mal escritos (sin dominio válido)
+# Defect: 4 malformed emails (no valid domain)
 bad = rng.sample([r for r in online if r["email"]], 4)
 for r in bad:
     r["email"] = r["email"].strip().split("@")[0] + "@"
 defects["online_orders_invalid_email"] = 4
 
-# ---------------------------------------------------------------- fuente 2: tickets de tienda
+# ---------------------------------------------------------------- source 2: store receipts
 store = []
 tid = 50001
 for p in people:
@@ -225,20 +225,20 @@ for p in people:
     for d in purchase_dates(p, 1, 4):
         style, name, price = pick_wine(p)
         bottles = rng.choice([1, 1, 2, 3])
-        # Sólo ~55% pide el ticket por email; el resto compra "anónimo"
+        # Only ~55% ask for an e-receipt; the rest buy "anonymously"
         email = messy_email(p["email"]) if rng.random() < 0.55 else ""
         store.append(dict(ticket_id=f"T-{tid}", sold_at=to_dmy(d), customer_email=email,
                           product=f"{name} x{bottles}", wine_style=style,
                           amount_eur=f"{price * bottles:.2f}", _pid=p["pid"]))
         tid += 1
-# compras de paso, de gente que no vuelve y no deja email
+# walk-in purchases from people who never come back and leave no email
 for _ in range(40):
     style = rng.choice(STYLES); name, price = rng.choice(WINES[style])
     store.append(dict(ticket_id=f"T-{tid}", sold_at=to_dmy(rand_date(START, TODAY)), customer_email="",
                       product=f"{name} x1", wine_style=style, amount_eur=f"{price:.2f}", _pid=None))
     tid += 1
 
-# ---------------------------------------------------------------- fuente 3: inscripciones a catas
+# ---------------------------------------------------------------- source 3: tasting signups
 tastings = []
 sid = 1
 for p in people:
@@ -251,30 +251,30 @@ for p in people:
                              signed_up_on=to_dmy(d), whatsapp_ok="S" if p["whatsapp"] else "N", _pid=p["pid"]))
         sid += 1
 
-# Defecto: 8 filas con el teléfono escrito en el campo nombre (y el móvil vacío)
+# Defect: 8 rows with the phone typed into the name field (and mobile empty)
 phone_in_name = rng.sample(tastings, 8)
 for r in phone_in_name:
     r["full_name"] = r["mobile"]
     r["mobile"] = ""
 defects["tasting_rows_phone_typed_in_name"] = 8
 
-# Defecto: 6 filas sin móvil (sólo nombre y ciudad) -> deberían ir a revisión, no fusionarse solas
+# Defect: 6 rows without mobile (name and city only) -> should go to review, not merge on their own
 no_mobile = rng.sample([r for r in tastings if r not in phone_in_name], 6)
 for r in no_mobile:
     r["mobile"] = ""
 defects["tasting_rows_without_mobile"] = 6
 
-# ---------------------------------------------------------------- duplicados exactos
+# ---------------------------------------------------------------- exact duplicates
 dups_online = rng.sample(online, 8)
 dups_store = rng.sample([r for r in store if r["customer_email"]], 4) + rng.sample([r for r in store if not r["customer_email"]], 3)
 online += [dict(r) for r in dups_online]
 store += [dict(r) for r in dups_store]
 defects["exact_duplicate_rows"] = {"online_orders": 8, "store_tickets": 7}
 
-defects["date_formats"] = "online_orders: yyyy-mm-dd · store_tickets y tasting_signups: dd/mm/yyyy"
+defects["date_formats"] = "online_orders: yyyy-mm-dd · store_tickets and tasting_signups: dd/mm/yyyy"
 defects["phone_formats"] = "612345678, 612 34 56 78, +34 612 345 678, 612-345-678, 0034612345678, (612) 345 678"
-defects["email_formats"] = "mayúsculas, primera letra en mayúscula y espacios delante/detrás"
-defects["name_formats"] = "MAYÚSCULAS, sin tildes, minúsculas y dobles espacios"
+defects["email_formats"] = "upper case, capitalised first letter and leading/trailing spaces"
+defects["name_formats"] = "UPPER CASE, accents dropped, lower case and double spaces"
 
 rng.shuffle(online); rng.shuffle(store); rng.shuffle(tastings)
 
@@ -291,7 +291,7 @@ write("online_orders.csv", online, ["order_id", "customer_name", "email", "phone
 write("store_tickets.csv", store, ["ticket_id", "sold_at", "customer_email", "product", "wine_style", "amount_eur"])
 write("tasting_signups.csv", tastings, ["signup_id", "full_name", "mobile", "city", "tasting", "signed_up_on", "whatsapp_ok"])
 
-# ---------------------------------------------------------------- la verdad
+# ---------------------------------------------------------------- the truth
 appearing = {r["_pid"] for r in online + store + tastings if r["_pid"]}
 identifiable = set()
 for r in online:
@@ -319,9 +319,9 @@ truth["people_in_more_than_one_source"] = multi
 truth["anonymous_store_tickets"] = sum(1 for r in store if not r["customer_email"])
 truth["couples_sharing_email_pids"] = shared_pairs
 truth["two_email_pids"] = [p["pid"] for p in two_email_people]
-truth["note"] = ("Las personas que comparten email (parejas) se fusionarán por error en la pasada 1: "
-                 "es la limitación conocida de usar el email como clave de coincidencia.")
-# mapa fila -> persona real, para comprobar la resolución
+truth["note"] = ("People sharing an email (couples) will be wrongly merged in pass 1: "
+                 "the known limit of using email as a matching key.")
+# row -> real person map, to check the resolution
 truth["row_to_person"] = {
     "online_orders": [[r["order_id"], r["_pid"]] for r in online],
     "store_tickets": [[r["ticket_id"], r["_pid"]] for r in store],
